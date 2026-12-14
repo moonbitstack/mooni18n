@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/mooni18n/msg",
+  "moonbitstack/mooni18n/plural",
+  "moonbitstack/mooni18n/spec",
+}

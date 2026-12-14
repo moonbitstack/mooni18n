@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooni18n"
+
+import {
+  "moonbitstack/mooni18n/spec",
+}
+
+// Values
+pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
+
+pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32?) -> String
+
+pub fn negotiate_locale(String, ArrayView[@spec.Locale], @spec.Locale) -> @spec.Locale
+
+pub fn ordinal(@spec.Locale, Int32) -> @spec.PluralCategory
+
+pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog
+
+pub fn parse_po(@spec.Locale, String) -> @spec.MapCatalog
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @spec {type FormatterRegistry}
+
+pub using @spec {type Locale}
+
+pub using @spec {type MapCatalog}
+
+pub using @spec {type PluralCategory}
+
+pub using @spec {type Refused}
+
+pub using @spec {trait Catalog}
+
+// Traits

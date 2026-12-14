@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooni18n/msg"
+
+import {
+  "moonbitstack/mooni18n/spec",
+}
+
+// Values
+pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32?) -> String
+
+pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog
+
+pub fn parse_po(@spec.Locale, String) -> @spec.MapCatalog
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

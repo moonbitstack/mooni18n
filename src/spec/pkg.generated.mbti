@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooni18n/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn negotiate_locale(String, ArrayView[Locale], Locale) -> Locale
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  InvalidLocale(String)
+  ParseError(String)
+  MissingKey(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+pub struct FormatterRegistry {
+  formatters : Map[String, (String) -> String]
+}
+pub fn FormatterRegistry::apply(Self, String, String) -> String?
+pub fn FormatterRegistry::new() -> Self
+pub fn FormatterRegistry::register(Self, String, (String) -> String) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Locale {
+  language : String
+  script : String?
+  region : String?
+  variants : Array[String]
+}
+pub fn Locale::parse(String) -> Self raise Refused
+pub fn Locale::to_tag(Self) -> String
+
+pub struct MapCatalog {
+  entries : Map[String, String]
+  plurals : Map[String, String]
+}
+pub fn MapCatalog::insert(Self, Locale, String, String) -> Unit
+pub fn MapCatalog::insert_plural(Self, Locale, String, PluralCategory, String) -> Unit
+pub fn MapCatalog::new() -> Self
+pub impl Catalog for MapCatalog
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PluralCategory {
+  Zero
+  One
+  Two
+  Few
+  Many
+  Other
+}
+pub fn PluralCategory::as_str(Self) -> String
+
+// Type aliases
+
+// Traits
+pub(open) trait Catalog {
+  fn lookup(Self, Locale, String) -> String?
+  fn lookup_plural(Self, Locale, String, PluralCategory) -> String?
+}

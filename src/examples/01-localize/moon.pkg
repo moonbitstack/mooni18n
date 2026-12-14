@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/mooni18n",
+}
+
+pkgtype(kind: "executable")
