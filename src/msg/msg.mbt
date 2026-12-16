@@ -20,7 +20,7 @@ pub fn format_icu(
   locale : @spec.Locale,
   pattern : String,
   args : Map[String, String],
-  count~ : Int32? = None,
+  count? : Int32,
 ) -> String {
   let mut out = pattern
   match count {

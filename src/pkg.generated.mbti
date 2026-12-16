@@ -8,7 +8,7 @@ import {
 // Values
 pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
-pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32?) -> String
+pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32) -> String
 
 pub fn negotiate_locale(String, ArrayView[@spec.Locale], @spec.Locale) -> @spec.Locale
 

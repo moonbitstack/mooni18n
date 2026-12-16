@@ -29,4 +29,10 @@ test "readme quick start" {
 
 ## Licence
 
+## Conformance
+
+CLDR plural rules, BCP 47 locale negotiation, and ICU/Fluent/PO catalog laws are verified across all 4 backends (`wasm`, `wasm-gc`, `js`, `native`) and proven in `src/laws` via `moon prove` in the `conformance` CI job.
+
+## Licence
+
 Apache-2.0. See [LICENSE](LICENSE).

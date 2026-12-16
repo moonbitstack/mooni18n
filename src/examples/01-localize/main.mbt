@@ -11,7 +11,7 @@ fn main {
     en,
     "Found {count, plural, one{# file} other{# files}}",
     Map([]),
-    count=Some(2),
+    count=2,
   )
   println("01-localize OK: loc=\{loc.to_tag()}, out=\{out}")
 }

@@ -50,7 +50,7 @@ test "accept-language negotiation, icu plural formatting, po and ftl catalogs" {
     en,
     "Hi {name}, {count, plural, one{# item} other{# items}}.",
     Map([("name", "Leo")]),
-    count=Some(3),
+    count=3,
   )
   assert_eq(msg, "Hi Leo, 3 items.")
   let po = @mooni18n.parse_po(zh, "msgid \"hello\"\nmsgstr \"你好\"\n")
