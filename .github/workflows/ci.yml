@@ -87,6 +87,16 @@ jobs:
             pipx run --spec skills-ref agentskills validate "$dir"
           done
 
+      - name: the API page is up to date
+        if: runner.os == 'Linux'
+        run: |
+          python3 scripts/gen_api.py
+          git diff --exit-code docs/api.html
+
+      - name: the site passes its structure checks
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py
+
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py

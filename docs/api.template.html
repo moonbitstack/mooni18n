@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — mooni18n</title>
+<meta name="description" content="Complete API reference for the five mooni18n packages: Locale, negotiate_locale, PluralCategory, Catalog, MapCatalog, FormatterRegistry, cardinal, ordinal, format_icu, parse_po, parse_ftl and the proved laws.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath d='M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M62 10L82 22L62 36' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23ffc61a'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="masthead">
+    <a class="brand" href="index.html" aria-label="mooni18n home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 96 96" fill="none">
+          <path d="M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 10L82 22L62 36" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="34" r="6" fill="var(--signal)"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">mooni18n</span>
+        <span class="brand-sub">Wayfinding for text</span>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="api.html" aria-current="page">API</a>
+      <a href="workbench.html">Workbench</a>
+      <a class="gh-link" href="https://github.com/moonbitstack/mooni18n" aria-label="GitHub repository" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+    </nav>
+    <div class="lighting">
+      <button class="lighting-btn" id="lighting-btn" type="button" aria-expanded="false" aria-controls="lighting-panel" aria-label="Lighting and time zone settings">
+        <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.1 3.1l1.1 1.1M11.8 11.8l1.1 1.1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M9.6 1.2a6.4 6.4 0 1 0 5.2 10.1A7.2 7.2 0 0 1 9.6 1.2Z"/></svg>
+        <span class="lighting-label" data-theme-label>DAY</span>
+      </button>
+      <div class="lighting-panel" id="lighting-panel" hidden>
+        <div class="lp-head"><span>Terminal lighting</span><strong data-theme-name>System &middot; UTC</strong></div>
+        <div class="lp-modes" role="group" aria-label="Theme mode">
+          <button class="lp-mode" type="button" data-theme-mode="system" aria-pressed="true">System</button>
+          <button class="lp-mode" type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+          <button class="lp-mode" type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+          <button class="lp-mode" type="button" data-theme-mode="scheduled" aria-pressed="false">Scheduled <small>07&ndash;19</small></button>
+        </div>
+        <div class="lp-tz">
+          <span class="lp-label" id="tz-label">Time zone for scheduled mode</span>
+          <div class="tz-select">
+            <button class="tz-btn" id="tz-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tz-label tz-btn">
+              <span data-tz-value>Local</span>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="tz-list" id="tz-list" role="listbox" aria-label="IANA time zone" hidden>
+              <button class="tz-option" type="button" role="option" data-tz="" aria-selected="false">Local <small>detected</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="UTC" aria-selected="false">UTC <small>UTC</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Asia/Tokyo" aria-selected="false">Asia/Tokyo <small>JST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Asia/Shanghai" aria-selected="false">Asia/Shanghai <small>CST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Asia/Kolkata" aria-selected="false">Asia/Kolkata <small>IST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Europe/London" aria-selected="false">Europe/London <small>GMT/BST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Europe/Berlin" aria-selected="false">Europe/Berlin <small>CET/CEST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="America/New_York" aria-selected="false">America/New_York <small>ET</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="America/Los_Angeles" aria-selected="false">America/Los_Angeles <small>PT</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Pacific/Auckland" aria-selected="false">Pacific/Auckland <small>NZ</small></button>
+            </div>
+          </div>
+          <div class="tz-custom">
+            <input id="tz-custom" type="text" placeholder="Other IANA zone, e.g. Europe/Paris" autocomplete="off" spellcheck="false" aria-label="Custom IANA time zone">
+            <button id="tz-apply" type="button">Set</button>
+          </div>
+          <p class="tz-error" id="tz-error" role="status"></p>
+        </div>
+        <p class="lp-note">Scheduled mode treats 07:00&ndash;19:00 in the chosen zone as day and the rest as night. A reload returns to the system theme.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="eyebrow"><span class="tag">Route index</span> Five packages &middot; generated from interfaces</div>
+    <h1>API reference</h1>
+    <p>Every public type, function, method, value and trait in the package interfaces, with the documentation from the source. The page is regenerated from the generated interface files; sorting follows each interface file, and package order runs from the facade to the proved laws.</p>
+  </div>
+  <div class="api-layout">
+    <aside class="api-index" id="api-index" aria-label="API index">
+      <div class="api-index-head">Route index</div>
+<!-- api-nav -->
+    </aside>
+    <article class="api-body">
+<!-- api-body -->
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <div class="footer-brand"><img src="assets/logo.svg" alt="" width="34" height="34"><strong>mooni18n</strong></div>
+      <p>Zero-I/O internationalisation for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU, Fluent and gettext message catalogs.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Site</h2>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="api.html">API reference</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Repository</h2>
+      <ul>
+        <li><a class="repo-link" href="https://github.com/moonbitstack/mooni18n"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> Source on GitHub</a></li>
+        <li><a href="https://mooncakes.io/docs/moonbitstack/mooni18n">Package on mooncakes</a></li>
+        <li><a href="https://github.com/moonbitstack/mooni18n/blob/master/LICENSE">Apache-2.0 license</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>moonbitstack &middot; mooni18n</span>
+    <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
