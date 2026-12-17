@@ -15,7 +15,11 @@ fn replace_all(s : String, pat : String, with_ : String) -> String {
 }
 
 ///|
-/// Format an ICU MessageFormat-style pattern with `{var}` placeholders and `{var, plural, ...}` blocks.
+/// Format an ICU MessageFormat-style pattern with `{var}` placeholders and a
+/// `{var, plural, ...}` block. Argument spellings `{name}`, `{ $name }`,
+/// `{ $"name" }`, and `{$name}` are all replaced; inside the chosen plural
+/// branch `#` becomes the count, and `other` is used when the category has no
+/// branch of its own. When `count` is omitted, plural blocks are left as is.
 pub fn format_icu(
   locale : @spec.Locale,
   pattern : String,
@@ -136,7 +140,9 @@ fn unquote_po(s : String) -> String {
 }
 
 ///|
-/// Parse GNU gettext `.po` catalog text into a MapCatalog for `locale`.
+/// Parse GNU gettext `.po` catalog text into a `MapCatalog` for `locale`.
+/// Comments and blank lines separate entries; `msgid` and `msgstr` may span
+/// several quoted continuation lines, and `\n` and `\"` escapes are decoded.
 pub fn parse_po(locale : @spec.Locale, po_src : String) -> @spec.MapCatalog {
   let cat = @spec.MapCatalog::new()
   let mut cur_id = ""
@@ -176,7 +182,9 @@ pub fn parse_po(locale : @spec.Locale, po_src : String) -> @spec.MapCatalog {
 }
 
 ///|
-/// Parse Project Fluent `.ftl` key = value lines into a MapCatalog for `locale`.
+/// Parse Project Fluent `.ftl` `key = value` lines into a `MapCatalog` for
+/// `locale`. Comments and lines without `=` are skipped, and surrounding
+/// whitespace is trimmed from keys and values.
 pub fn parse_ftl(locale : @spec.Locale, ftl_src : String) -> @spec.MapCatalog {
   let cat = @spec.MapCatalog::new()
   for raw_line in ftl_src.split("\n") {

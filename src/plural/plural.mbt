@@ -1,5 +1,7 @@
 ///|
-/// CLDR cardinal plural category for integer `n`.
+/// CLDR cardinal plural category for integer `n`. Rules cover Arabic, Czech,
+/// Welsh, German, English, French, Polish, Russian, and the East Asian
+/// languages; unknown languages use the one/other rule.
 pub fn cardinal(locale : @spec.Locale, n : Int32) -> @spec.PluralCategory {
   let v = if n < 0 { -n } else { n }
   match locale.language {
@@ -64,7 +66,8 @@ pub fn cardinal(locale : @spec.Locale, n : Int32) -> @spec.PluralCategory {
 }
 
 ///|
-/// CLDR ordinal plural category for integer `n`.
+/// CLDR ordinal plural category for integer `n`. Rules cover English and
+/// French; other languages return `other`.
 pub fn ordinal(locale : @spec.Locale, n : Int32) -> @spec.PluralCategory {
   let v = if n < 0 { -n } else { n }
   match locale.language {

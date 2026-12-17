@@ -1,4 +1,5 @@
 ///|
+/// Errors raised while parsing a locale tag or resolving a catalog entry.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   InvalidLocale(String)
@@ -16,6 +17,7 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// The six CLDR plural categories: `zero`, `one`, `two`, `few`, `many`, `other`.
 #derive(Eq, @debug.Debug)
 pub(all) enum PluralCategory {
   Zero
@@ -27,6 +29,7 @@ pub(all) enum PluralCategory {
 }
 
 ///|
+/// Lower-case CLDR name of the category, from `"zero"` through `"other"`.
 pub fn PluralCategory::as_str(self : PluralCategory) -> String {
   match self {
     Zero => "zero"
@@ -39,6 +42,8 @@ pub fn PluralCategory::as_str(self : PluralCategory) -> String {
 }
 
 ///|
+/// A canonical BCP 47 language tag split into language, optional script and
+/// region, and variants.
 #derive(Eq, @debug.Debug)
 pub(all) struct Locale {
   language : String
@@ -79,6 +84,8 @@ fn is_alnum(s : String) -> Bool {
 
 ///|
 /// Parse and canonicalise a BCP 47 tag (e.g. "zh-hans-cn" -> "zh-Hans-CN").
+/// Underscore separators are accepted; an empty or malformed tag raises
+/// `Refused::InvalidLocale`.
 pub fn Locale::parse(tag : String) -> Locale raise Refused {
   let clean = tag.trim().to_owned()
   if clean == "" {
@@ -124,6 +131,7 @@ pub fn Locale::parse(tag : String) -> Locale raise Refused {
 }
 
 ///|
+/// Write the locale back as a canonical BCP 47 tag.
 pub fn Locale::to_tag(self : Locale) -> String {
   let sb = StringBuilder()
   sb.write_string(self.language)
@@ -180,7 +188,10 @@ fn parse_q_milli(s : String) -> Int32 {
 }
 
 ///|
-/// RFC 9110 Accept-Language negotiation with q-weights and prefix fallback.
+/// RFC 9110 `Accept-Language` negotiation with q-weights and prefix fallback.
+/// Preferences with `q=0` are ignored, `*` selects the first supported locale,
+/// and matching tries the exact tag, then language and script, then language
+/// before returning `fallback`.
 pub fn negotiate_locale(
   accept_language : String,
   supported : ArrayView[Locale],
@@ -251,23 +262,29 @@ pub fn negotiate_locale(
 
 ///|
 /// Open message catalog contract for custom backends (e.g. VFS, compiled bundles).
+/// `lookup` returns a plain message; `lookup_plural` returns a message for one
+/// CLDR plural category.
 pub(open) trait Catalog {
   fn lookup(Self, Locale, String) -> String?
   fn lookup_plural(Self, Locale, String, PluralCategory) -> String?
 }
 
 ///|
+/// In-memory catalog backed by a map of messages and a map of plural forms.
+/// Lookups try the full locale tag first and then the bare language.
 pub struct MapCatalog {
   entries : Map[String, String]
   plurals : Map[String, String]
 }
 
 ///|
+/// Create an empty catalog.
 pub fn MapCatalog::new() -> MapCatalog {
   { entries: Map([]), plurals: Map([]), }
 }
 
 ///|
+/// Store a plain message for `key` under the locale's full tag.
 pub fn MapCatalog::insert(
   self : MapCatalog,
   locale : Locale,
@@ -278,6 +295,8 @@ pub fn MapCatalog::insert(
 }
 
 ///|
+/// Store a plural message for `key` and one plural category under the
+/// locale's full tag.
 pub fn MapCatalog::insert_plural(
   self : MapCatalog,
   locale : Locale,
@@ -308,16 +327,20 @@ pub impl Catalog for MapCatalog with fn lookup_plural(self, locale, key, cat) {
 
 ///|
 /// Registry for custom inline message formatters (e.g. currency, date).
+/// Formatters take the raw argument string and return the rendered string.
 pub struct FormatterRegistry {
   formatters : Map[String, (String) -> String]
 }
 
 ///|
+/// Create an empty formatter registry.
 pub fn FormatterRegistry::new() -> FormatterRegistry {
   { formatters: Map([]), }
 }
 
 ///|
+/// Register `f` under `name`, replacing any formatter already registered
+/// with that name.
 pub fn FormatterRegistry::register(
   self : FormatterRegistry,
   name : String,
@@ -327,6 +350,8 @@ pub fn FormatterRegistry::register(
 }
 
 ///|
+/// Apply the formatter registered under `name` to `arg`, or return `None`
+/// when no such formatter exists.
 pub fn FormatterRegistry::apply(
   self : FormatterRegistry,
   name : String,
