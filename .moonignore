@@ -7,3 +7,6 @@ target/
 
 # Examples are read in the repository and run in CI; they do not ship.
 src/examples/
+
+# The browser demo is built by the docs workflow and never ships.
+docs/engine/

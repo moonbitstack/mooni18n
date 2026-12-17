@@ -1,0 +1,10 @@
+// Demo package: exposes mooni18n to the browser through the JS backend.
+pkgtype(kind: "foreign_library")
+
+import {
+  "moonbitstack/mooni18n",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
