@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference — mooni18n</title>
 <meta name="description" content="Complete API reference for the five mooni18n packages: Locale, negotiate_locale, PluralCategory, Catalog, MapCatalog, FormatterRegistry, cardinal, ordinal, format_icu, parse_po, parse_ftl and the proved laws.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath d='M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M62 10L82 22L62 36' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23ffc61a'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='20' cy='18' r='8' fill='%23ffc61a'/%3E%3Cpath d='M20 38V78' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M20 58C33 58 47 53.4 64 50' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M66.4 37.6L85 47.5L70 62.3' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/interactions.css">
 <script src="assets/js/theme.js"></script>
 </head>
 <body>
@@ -21,9 +22,12 @@
     <a class="brand" href="index.html" aria-label="mooni18n home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 96 96" fill="none">
-          <path d="M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M62 10L82 22L62 36" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32" cy="34" r="6" fill="var(--signal)"/>
+          <circle class="logo-dot" cx="20" cy="18" r="8" fill="#ffc61a"/>
+          <path class="logo-stem" d="M20 38V78" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
+          <g class="logo-arm">
+            <path d="M20 58C33 58 47 53.4 64 50" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M66.4 37.6L85 47.5L70 62.3" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
         </svg>
       </span>
       <span class="brand-text">
@@ -49,10 +53,15 @@
       <div class="lighting-panel" id="lighting-panel" hidden>
         <div class="lp-head"><span>Terminal lighting</span><strong data-theme-name>System &middot; UTC</strong></div>
         <div class="lp-modes" role="group" aria-label="Theme mode">
-          <button class="lp-mode" type="button" data-theme-mode="system" aria-pressed="true">System</button>
-          <button class="lp-mode" type="button" data-theme-mode="light" aria-pressed="false">Light</button>
-          <button class="lp-mode" type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
-          <button class="lp-mode" type="button" data-theme-mode="scheduled" aria-pressed="false">Scheduled <small>07&ndash;19</small></button>
+          <button class="lp-mode" type="button" data-theme-mode="system" aria-pressed="true"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.8" y="2.4" width="12.4" height="8.4" rx="1"/><path d="M5.4 13.4h5.2M8 10.8v2.6" stroke-linecap="round"/></svg></span><span class="lp-mode-name">System</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="light" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2" stroke-linecap="round"/></svg></span><span class="lp-mode-name">Light</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="dark" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.1 1.4a6.5 6.5 0 1 0 4.5 9.6A7.1 7.1 0 0 1 10.1 1.4Z"/></svg></span><span class="lp-mode-name">Dark</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="scheduled" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.5V8l2.4 1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lp-mode-name">Scheduled</span><small>07&ndash;19</small></button>
+        </div>
+        <div class="lp-dayband" aria-hidden="true">
+          <div class="lp-dayband-head"><span>Daylight window</span><span data-tz-clock>--:--</span></div>
+          <div class="lp-band"><span class="lp-now" data-tz-now></span></div>
+          <div class="lp-band-scale"><span>00</span><span>07</span><span>19</span><span>24</span></div>
         </div>
         <div class="lp-tz">
           <span class="lp-label" id="tz-label">Time zone for scheduled mode</span>
@@ -69,13 +78,16 @@
               <button class="tz-option" type="button" role="option" data-tz="Asia/Kolkata" aria-selected="false">Asia/Kolkata <small>IST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Europe/London" aria-selected="false">Europe/London <small>GMT/BST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Europe/Berlin" aria-selected="false">Europe/Berlin <small>CET/CEST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Africa/Cairo" aria-selected="false">Africa/Cairo <small>EET</small></button>
               <button class="tz-option" type="button" role="option" data-tz="America/New_York" aria-selected="false">America/New_York <small>ET</small></button>
               <button class="tz-option" type="button" role="option" data-tz="America/Los_Angeles" aria-selected="false">America/Los_Angeles <small>PT</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="America/Sao_Paulo" aria-selected="false">America/Sao_Paulo <small>BRT</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Australia/Sydney" aria-selected="false">Australia/Sydney <small>AEST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Pacific/Auckland" aria-selected="false">Pacific/Auckland <small>NZ</small></button>
             </div>
           </div>
           <div class="tz-custom">
-            <input id="tz-custom" type="text" placeholder="Other IANA zone, e.g. Europe/Paris" autocomplete="off" spellcheck="false" aria-label="Custom IANA time zone">
+            <input id="tz-custom" type="text" placeholder="Other IANA zone, e.g. Europe/Paris" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Custom IANA time zone">
             <button id="tz-apply" type="button">Set</button>
           </div>
           <p class="tz-error" id="tz-error" role="status"></p>
@@ -137,35 +149,35 @@
     </aside>
     <article class="api-body">
     <section class="api-pkg" id="pkg-mooni18n">
-      <div class="api-pkg-head"><span class="route-code">ROOT</span><h2>mooni18n</h2><code>moonbitstack/mooni18n</code></div>
+      <div class="api-pkg-head"><span class="route-code">ROOT</span><h2>mooni18n</h2><code>moonbitstack/mooni18n</code><a class="pkg-anchor" href="#pkg-mooni18n" aria-label="Permalink to mooni18n package">#</a></div>
       <p class="api-pkg-intro">Zero-I/O internationalisation for MoonBit. Re-exports the <code>spec</code>, <code>plural</code> and <code>msg</code> surface, so most programs import only <code>moonbitstack/mooni18n</code>.</p>
       <div class="api-entry" id="api-mooni18n-cardinal">
-        <h3><span class="api-kind">fn</span>cardinal</h3>
+        <h3><span class="api-kind">fn</span>cardinal<a class="entry-anchor" href="#api-mooni18n-cardinal" aria-label="Permalink to cardinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> cardinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
         <div class="api-doc"><p>CLDR cardinal plural category for integer <code>n</code>. Rules cover Arabic, Czech, Welsh, German, English, French, Polish, Russian, and the East Asian languages; unknown languages use the one/other rule.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-format-icu">
-        <h3><span class="api-kind">fn</span>format_icu</h3>
+        <h3><span class="api-kind">fn</span>format_icu<a class="entry-anchor" href="#api-mooni18n-format-icu" aria-label="Permalink to format_icu">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> format_icu(@spec.Locale, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
         <div class="api-doc"><p>Format an ICU MessageFormat-style pattern with <code>{var}</code> placeholders and a <code>{var, plural, ...}</code> block. Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own. When <code>count</code> is omitted, plural blocks are left as is.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-negotiate-locale">
-        <h3><span class="api-kind">fn</span>negotiate_locale</h3>
+        <h3><span class="api-kind">fn</span>negotiate_locale<a class="entry-anchor" href="#api-mooni18n-negotiate-locale" aria-label="Permalink to negotiate_locale">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> negotiate_locale(String, ArrayView[@spec.Locale], @spec.Locale) <span class="kw">-&gt;</span> @spec.Locale</pre>
         <div class="api-doc"><p>RFC 9110 <code>Accept-Language</code> negotiation with q-weights and prefix fallback. Preferences with <code>q=0</code> are ignored, <code>*</code> selects the first supported locale, and matching tries the exact tag, then language and script, then language before returning <code>fallback</code>.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-ordinal">
-        <h3><span class="api-kind">fn</span>ordinal</h3>
+        <h3><span class="api-kind">fn</span>ordinal<a class="entry-anchor" href="#api-mooni18n-ordinal" aria-label="Permalink to ordinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> ordinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
         <div class="api-doc"><p>CLDR ordinal plural category for integer <code>n</code>. Rules cover English and French; other languages return <code>other</code>.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-parse-ftl">
-        <h3><span class="api-kind">fn</span>parse_ftl</h3>
+        <h3><span class="api-kind">fn</span>parse_ftl<a class="entry-anchor" href="#api-mooni18n-parse-ftl" aria-label="Permalink to parse_ftl">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_ftl(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
         <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> <code>key = value</code> lines into a <code>MapCatalog</code> for <code>locale</code>. Comments and lines without <code>=</code> are skipped, and surrounding whitespace is trimmed from keys and values.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-parse-po">
-        <h3><span class="api-kind">fn</span>parse_po</h3>
+        <h3><span class="api-kind">fn</span>parse_po<a class="entry-anchor" href="#api-mooni18n-parse-po" aria-label="Permalink to parse_po">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_po(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
         <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Comments and blank lines separate entries; <code>msgid</code> and <code>msgstr</code> may span several quoted continuation lines, and <code>\n</code> and <code>\"</code> escapes are decoded.</p></div>
       </div>
@@ -183,15 +195,15 @@
       </div>
     </section>
     <section class="api-pkg" id="pkg-spec">
-      <div class="api-pkg-head"><span class="route-code">SPEC</span><h2>spec</h2><code>moonbitstack/mooni18n/spec</code></div>
+      <div class="api-pkg-head"><span class="route-code">SPEC</span><h2>spec</h2><code>moonbitstack/mooni18n/spec</code><a class="pkg-anchor" href="#pkg-spec" aria-label="Permalink to spec package">#</a></div>
       <p class="api-pkg-intro">Core types: <code>Locale</code> for BCP 47 tags, <code>PluralCategory</code> for the six CLDR categories, the open <code>Catalog</code> contract, the in-memory <code>MapCatalog</code>, and the <code>FormatterRegistry</code>.</p>
       <div class="api-entry" id="api-spec-negotiate-locale">
-        <h3><span class="api-kind">fn</span>negotiate_locale</h3>
+        <h3><span class="api-kind">fn</span>negotiate_locale<a class="entry-anchor" href="#api-spec-negotiate-locale" aria-label="Permalink to negotiate_locale">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> negotiate_locale(String, ArrayView[Locale], Locale) <span class="kw">-&gt;</span> Locale</pre>
         <div class="api-doc"><p>RFC 9110 <code>Accept-Language</code> negotiation with q-weights and prefix fallback. Preferences with <code>q=0</code> are ignored, <code>*</code> selects the first supported locale, and matching tries the exact tag, then language and script, then language before returning <code>fallback</code>.</p></div>
       </div>
       <div class="api-entry" id="api-spec-refused">
-        <h3><span class="api-kind">suberror</span>Refused</h3>
+        <h3><span class="api-kind">suberror</span>Refused<a class="entry-anchor" href="#api-spec-refused" aria-label="Permalink to Refused">#</a></h3>
         <div class="api-doc"><p>Errors raised while parsing a locale tag or resolving a catalog entry.</p></div>
         <pre class="sig"><span class="kw">pub(all) suberror</span> Refused {
   InvalidLocale(String)
@@ -203,7 +215,7 @@
         <ul class="variants"><li>InvalidLocale<small>the tag is empty or malformed</small></li><li>ParseError<small>a parser refused its input</small></li><li>MissingKey<small>a catalog lookup found no message</small></li></ul>
       </div>
       <div class="api-entry" id="api-spec-formatterregistry">
-        <h3><span class="api-kind">struct</span>FormatterRegistry</h3>
+        <h3><span class="api-kind">struct</span>FormatterRegistry<a class="entry-anchor" href="#api-spec-formatterregistry" aria-label="Permalink to FormatterRegistry">#</a></h3>
         <div class="api-doc"><p>Registry for custom inline message formatters (e.g. currency, date). Formatters take the raw argument string and return the rendered string.</p></div>
         <pre class="sig"><span class="kw">pub struct</span> FormatterRegistry {
   formatters : Map[String, (String) <span class="kw">-&gt;</span> String]
@@ -222,7 +234,7 @@
         </div>
       </div>
       <div class="api-entry" id="api-spec-locale">
-        <h3><span class="api-kind">struct</span>Locale</h3>
+        <h3><span class="api-kind">struct</span>Locale<a class="entry-anchor" href="#api-spec-locale" aria-label="Permalink to Locale">#</a></h3>
         <div class="api-doc"><p>A canonical BCP 47 language tag split into language, optional script and region, and variants.</p></div>
         <pre class="sig"><span class="kw">pub(all) struct</span> Locale {
   language : String
@@ -241,7 +253,7 @@
         </div>
       </div>
       <div class="api-entry" id="api-spec-mapcatalog">
-        <h3><span class="api-kind">struct</span>MapCatalog</h3>
+        <h3><span class="api-kind">struct</span>MapCatalog<a class="entry-anchor" href="#api-spec-mapcatalog" aria-label="Permalink to MapCatalog">#</a></h3>
         <div class="api-doc"><p>In-memory catalog backed by a map of messages and a map of plural forms. Lookups try the full locale tag first and then the bare language.</p></div>
         <pre class="sig"><span class="kw">pub struct</span> MapCatalog {
   entries : Map[String, String]
@@ -262,7 +274,7 @@
         </div>
       </div>
       <div class="api-entry" id="api-spec-pluralcategory">
-        <h3><span class="api-kind">enum</span>PluralCategory</h3>
+        <h3><span class="api-kind">enum</span>PluralCategory<a class="entry-anchor" href="#api-spec-pluralcategory" aria-label="Permalink to PluralCategory">#</a></h3>
         <div class="api-doc"><p>The six CLDR plural categories: <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>.</p></div>
         <pre class="sig"><span class="kw">pub(all) enum</span> PluralCategory {
   Zero
@@ -280,7 +292,7 @@
         </div>
       </div>
       <div class="api-entry" id="api-spec-catalog">
-        <h3><span class="api-kind">trait</span>Catalog</h3>
+        <h3><span class="api-kind">trait</span>Catalog<a class="entry-anchor" href="#api-spec-catalog" aria-label="Permalink to Catalog">#</a></h3>
         <div class="api-doc"><p>Open message catalog contract for custom backends (e.g. VFS, compiled bundles). <code>lookup</code> returns a plain message; <code>lookup_plural</code> returns a message for one CLDR plural category.</p></div>
         <pre class="sig"><span class="kw">pub(open) trait</span> Catalog {
   fn lookup(Self, Locale, String) <span class="kw">-&gt;</span> String?
@@ -297,63 +309,63 @@
       </div>
     </section>
     <section class="api-pkg" id="pkg-plural">
-      <div class="api-pkg-head"><span class="route-code">PLURAL</span><h2>plural</h2><code>moonbitstack/mooni18n/plural</code></div>
+      <div class="api-pkg-head"><span class="route-code">PLURAL</span><h2>plural</h2><code>moonbitstack/mooni18n/plural</code><a class="pkg-anchor" href="#pkg-plural" aria-label="Permalink to plural package">#</a></div>
       <p class="api-pkg-intro">Integer plural classification. <code>cardinal</code> covers Arabic, Czech, Welsh, German, English, French, Polish, Russian and the East Asian languages; <code>ordinal</code> covers English and French.</p>
       <div class="api-entry" id="api-plural-cardinal">
-        <h3><span class="api-kind">fn</span>cardinal</h3>
+        <h3><span class="api-kind">fn</span>cardinal<a class="entry-anchor" href="#api-plural-cardinal" aria-label="Permalink to cardinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> cardinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
         <div class="api-doc"><p>CLDR cardinal plural category for integer <code>n</code>. Rules cover Arabic, Czech, Welsh, German, English, French, Polish, Russian, and the East Asian languages; unknown languages use the one/other rule.</p></div>
       </div>
       <div class="api-entry" id="api-plural-ordinal">
-        <h3><span class="api-kind">fn</span>ordinal</h3>
+        <h3><span class="api-kind">fn</span>ordinal<a class="entry-anchor" href="#api-plural-ordinal" aria-label="Permalink to ordinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> ordinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
         <div class="api-doc"><p>CLDR ordinal plural category for integer <code>n</code>. Rules cover English and French; other languages return <code>other</code>.</p></div>
       </div>
     </section>
     <section class="api-pkg" id="pkg-msg">
-      <div class="api-pkg-head"><span class="route-code">MSG</span><h2>msg</h2><code>moonbitstack/mooni18n/msg</code></div>
+      <div class="api-pkg-head"><span class="route-code">MSG</span><h2>msg</h2><code>moonbitstack/mooni18n/msg</code><a class="pkg-anchor" href="#pkg-msg" aria-label="Permalink to msg package">#</a></div>
       <p class="api-pkg-intro">Message formatting and catalog parsing: ICU-style plural branches and named arguments, GNU gettext <code>.po</code> entries, and Project Fluent <code>.ftl</code> lines.</p>
       <div class="api-entry" id="api-msg-format-icu">
-        <h3><span class="api-kind">fn</span>format_icu</h3>
+        <h3><span class="api-kind">fn</span>format_icu<a class="entry-anchor" href="#api-msg-format-icu" aria-label="Permalink to format_icu">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> format_icu(@spec.Locale, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
         <div class="api-doc"><p>Format an ICU MessageFormat-style pattern with <code>{var}</code> placeholders and a <code>{var, plural, ...}</code> block. Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own. When <code>count</code> is omitted, plural blocks are left as is.</p></div>
       </div>
       <div class="api-entry" id="api-msg-parse-ftl">
-        <h3><span class="api-kind">fn</span>parse_ftl</h3>
+        <h3><span class="api-kind">fn</span>parse_ftl<a class="entry-anchor" href="#api-msg-parse-ftl" aria-label="Permalink to parse_ftl">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_ftl(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
         <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> <code>key = value</code> lines into a <code>MapCatalog</code> for <code>locale</code>. Comments and lines without <code>=</code> are skipped, and surrounding whitespace is trimmed from keys and values.</p></div>
       </div>
       <div class="api-entry" id="api-msg-parse-po">
-        <h3><span class="api-kind">fn</span>parse_po</h3>
+        <h3><span class="api-kind">fn</span>parse_po<a class="entry-anchor" href="#api-msg-parse-po" aria-label="Permalink to parse_po">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_po(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
         <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Comments and blank lines separate entries; <code>msgid</code> and <code>msgstr</code> may span several quoted continuation lines, and <code>\n</code> and <code>\"</code> escapes are decoded.</p></div>
       </div>
     </section>
     <section class="api-pkg" id="pkg-laws">
-      <div class="api-pkg-head"><span class="route-code">PROVE</span><h2>laws</h2><code>moonbitstack/mooni18n/laws</code></div>
+      <div class="api-pkg-head"><span class="route-code">PROVE</span><h2>laws</h2><code>moonbitstack/mooni18n/laws</code><a class="pkg-anchor" href="#pkg-laws" aria-label="Permalink to laws package">#</a></div>
       <p class="api-pkg-intro">Small functions with <code>where</code> clauses checked by <code>moon prove</code>: modulo bounds, clamped quality weights, fallback indexes and monotonic catalog growth.</p>
       <div class="api-entry" id="api-laws-law-catalog-size-monotonic">
-        <h3><span class="api-kind">fn</span>law_catalog_size_monotonic</h3>
+        <h3><span class="api-kind">fn</span>law_catalog_size_monotonic<a class="entry-anchor" href="#api-laws-law-catalog-size-monotonic" aria-label="Permalink to law_catalog_size_monotonic">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> law_catalog_size_monotonic(Int32) <span class="kw">-&gt;</span> Int32</pre>
         <div class="api-doc"><p>Catalog lookup key count after insertion is &gt;= previous count.</p></div>
       </div>
       <div class="api-entry" id="api-laws-law-fallback-index-valid">
-        <h3><span class="api-kind">fn</span>law_fallback_index_valid</h3>
+        <h3><span class="api-kind">fn</span>law_fallback_index_valid<a class="entry-anchor" href="#api-laws-law-fallback-index-valid" aria-label="Permalink to law_fallback_index_valid">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> law_fallback_index_valid(Int32) <span class="kw">-&gt;</span> Int32</pre>
         <div class="api-doc"><p>Fallback locale index stays non-negative when fallback is valid.</p></div>
       </div>
       <div class="api-entry" id="api-laws-law-ordinal-mod-bounds">
-        <h3><span class="api-kind">fn</span>law_ordinal_mod_bounds</h3>
+        <h3><span class="api-kind">fn</span>law_ordinal_mod_bounds<a class="entry-anchor" href="#api-laws-law-ordinal-mod-bounds" aria-label="Permalink to law_ordinal_mod_bounds">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> law_ordinal_mod_bounds(Int32) <span class="kw">-&gt;</span> Bool</pre>
         <div class="api-doc"><p>Ordinal mod10 and mod100 stay within [0, 9] and [0, 99].</p></div>
       </div>
       <div class="api-entry" id="api-laws-law-plural-category-index">
-        <h3><span class="api-kind">fn</span>law_plural_category_index</h3>
+        <h3><span class="api-kind">fn</span>law_plural_category_index<a class="entry-anchor" href="#api-laws-law-plural-category-index" aria-label="Permalink to law_plural_category_index">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> law_plural_category_index(Int32) <span class="kw">-&gt;</span> Int32</pre>
         <div class="api-doc"><p>Plural category index is strictly within 0..5.</p></div>
       </div>
       <div class="api-entry" id="api-laws-law-quality-clamped">
-        <h3><span class="api-kind">fn</span>law_quality_clamped</h3>
+        <h3><span class="api-kind">fn</span>law_quality_clamped<a class="entry-anchor" href="#api-laws-law-quality-clamped" aria-label="Permalink to law_quality_clamped">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> law_quality_clamped(Int32) <span class="kw">-&gt;</span> Int32</pre>
         <div class="api-doc"><p>Accept-Language quality weight in milli-units is clamped to [0, 1000].</p></div>
       </div>

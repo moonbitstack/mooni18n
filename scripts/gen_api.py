@@ -275,7 +275,7 @@ def render(check=False):
 
         body.append(f'    <section class="api-pkg" id="pkg-{pkg}">')
         body.append(
-            f'      <div class="api-pkg-head"><span class="route-code">{code}</span><h2>{pkg}</h2><code>{full}</code></div>'
+            f'      <div class="api-pkg-head"><span class="route-code">{code}</span><h2>{pkg}</h2><code>{full}</code><a class="pkg-anchor" href="#pkg-{pkg}" aria-label="Permalink to {pkg} package">#</a></div>'
         )
         body.append(f'      <p class="api-pkg-intro">{inline_code(intro)}</p>')
 
@@ -288,7 +288,7 @@ def render(check=False):
                 raise SystemExit(f"{pkg}: no docs for value {value['name']}")
             body.append(f'      <div class="api-entry" id="{anchor(pkg, value["name"])}">')
             body.append(
-                f'        <h3><span class="api-kind">fn</span>{html.escape(value["name"])}</h3>'
+                f'        <h3><span class="api-kind">fn</span>{html.escape(value["name"])}<a class="entry-anchor" href="#{anchor(pkg, value["name"])}" aria-label="Permalink to {html.escape(value["name"])}">#</a></h3>'
             )
             body.append(f'        <pre class="sig">{signature([value["sig"]])}</pre>')
             body.append(f'        <div class="api-doc">{prose(doc)}</div>')
@@ -322,7 +322,7 @@ def render(check=False):
                 raise SystemExit(f"{pkg}: no docs for type {name}")
             body.append(f'      <div class="api-entry" id="{anchor(pkg, name)}">')
             body.append(
-                f'        <h3><span class="api-kind">{t["kind"]}</span>{html.escape(name)}</h3>'
+                f'        <h3><span class="api-kind">{t["kind"]}</span>{html.escape(name)}<a class="entry-anchor" href="#{anchor(pkg, name)}" aria-label="Permalink to {html.escape(name)}">#</a></h3>'
             )
             body.append(f'        <div class="api-doc">{prose(doc)}</div>')
             body.append(f'        <pre class="sig">{signature(t["sig_lines"])}</pre>')

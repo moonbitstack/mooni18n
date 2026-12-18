@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="mooni18n logo" width="96" height="96">
+<img src="docs/assets/logo.svg" alt="mooni18n logo" width="88" height="88">
 
 # mooni18n
 

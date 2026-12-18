@@ -19,6 +19,7 @@ REQUIRED_ASSETS = [
     "assets/logo.svg",
     "assets/css/base.css",
     "assets/css/pages.css",
+    "assets/css/interactions.css",
     "assets/js/theme.js",
     "assets/js/site.js",
     "assets/js/demo.js",
@@ -98,6 +99,7 @@ def check_html_pages():
         for asset in [
             "assets/css/base.css",
             "assets/css/pages.css",
+            "assets/css/interactions.css",
             "assets/js/theme.js",
             "assets/js/site.js",
         ]:
@@ -205,6 +207,8 @@ def check_css():
         "-webkit-user-drag: none",
         "font-variant-ligatures: no-contextual",
         "prefers-reduced-motion: reduce",
+        "@view-transition",
+        "--scroll-progress",
         "::-webkit-scrollbar",
         "scrollbar-width: thin",
         "data-theme=\"dark\"",
@@ -237,7 +241,7 @@ def check_js():
     if "localStorage" in theme:
         fail("theme.js must use sessionStorage, not localStorage")
     site = read(DOCS / "assets" / "js" / "site.js")
-    for token in ["dragstart", "ctrlKey", "metaKey", "at-top", "copy-btn"]:
+    for token in ["dragstart", "selectstart", "ctrlKey", "metaKey", "at-top", "copy-btn", "--scroll-progress"]:
         if token not in site:
             fail(f"site.js missing {token}")
     demo = read(DOCS / "assets" / "js" / "demo.js")

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide — mooni18n</title>
 <meta name="description" content="A progressive guide to mooni18n: parse BCP 47 tags, negotiate Accept-Language, classify CLDR plurals, format ICU messages, and read PO and FTL catalogs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpath d='M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round'/%3E%3Cpath d='M62 10L82 22L62 36' fill='none' stroke='%230c7a64' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23ffc61a'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='20' cy='18' r='8' fill='%23ffc61a'/%3E%3Cpath d='M20 38V78' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M20 58C33 58 47 53.4 64 50' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M66.4 37.6L85 47.5L70 62.3' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/interactions.css">
 <script src="assets/js/theme.js"></script>
 </head>
 <body>
@@ -21,9 +22,12 @@
     <a class="brand" href="index.html" aria-label="mooni18n home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 96 96" fill="none">
-          <path d="M16 66C16 42 32 22 54 22C72 22 84 32 82 48C79 64 62 72 46 66C30 60 22 46 32 34" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M62 10L82 22L62 36" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32" cy="34" r="6" fill="var(--signal)"/>
+          <circle class="logo-dot" cx="20" cy="18" r="8" fill="#ffc61a"/>
+          <path class="logo-stem" d="M20 38V78" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
+          <g class="logo-arm">
+            <path d="M20 58C33 58 47 53.4 64 50" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
+            <path d="M66.4 37.6L85 47.5L70 62.3" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
         </svg>
       </span>
       <span class="brand-text">
@@ -49,10 +53,15 @@
       <div class="lighting-panel" id="lighting-panel" hidden>
         <div class="lp-head"><span>Terminal lighting</span><strong data-theme-name>System &middot; UTC</strong></div>
         <div class="lp-modes" role="group" aria-label="Theme mode">
-          <button class="lp-mode" type="button" data-theme-mode="system" aria-pressed="true">System</button>
-          <button class="lp-mode" type="button" data-theme-mode="light" aria-pressed="false">Light</button>
-          <button class="lp-mode" type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
-          <button class="lp-mode" type="button" data-theme-mode="scheduled" aria-pressed="false">Scheduled <small>07&ndash;19</small></button>
+          <button class="lp-mode" type="button" data-theme-mode="system" aria-pressed="true"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1.8" y="2.4" width="12.4" height="8.4" rx="1"/><path d="M5.4 13.4h5.2M8 10.8v2.6" stroke-linecap="round"/></svg></span><span class="lp-mode-name">System</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="light" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v1.7M8 12.9v1.7M1.4 8h1.7M12.9 8h1.7M3.3 3.3l1.2 1.2M11.5 11.5l1.2 1.2M12.7 3.3l-1.2 1.2M4.5 11.5l-1.2 1.2" stroke-linecap="round"/></svg></span><span class="lp-mode-name">Light</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="dark" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.1 1.4a6.5 6.5 0 1 0 4.5 9.6A7.1 7.1 0 0 1 10.1 1.4Z"/></svg></span><span class="lp-mode-name">Dark</span></button>
+          <button class="lp-mode" type="button" data-theme-mode="scheduled" aria-pressed="false"><span class="lp-mode-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.5V8l2.4 1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lp-mode-name">Scheduled</span><small>07&ndash;19</small></button>
+        </div>
+        <div class="lp-dayband" aria-hidden="true">
+          <div class="lp-dayband-head"><span>Daylight window</span><span data-tz-clock>--:--</span></div>
+          <div class="lp-band"><span class="lp-now" data-tz-now></span></div>
+          <div class="lp-band-scale"><span>00</span><span>07</span><span>19</span><span>24</span></div>
         </div>
         <div class="lp-tz">
           <span class="lp-label" id="tz-label">Time zone for scheduled mode</span>
@@ -69,13 +78,16 @@
               <button class="tz-option" type="button" role="option" data-tz="Asia/Kolkata" aria-selected="false">Asia/Kolkata <small>IST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Europe/London" aria-selected="false">Europe/London <small>GMT/BST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Europe/Berlin" aria-selected="false">Europe/Berlin <small>CET/CEST</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Africa/Cairo" aria-selected="false">Africa/Cairo <small>EET</small></button>
               <button class="tz-option" type="button" role="option" data-tz="America/New_York" aria-selected="false">America/New_York <small>ET</small></button>
               <button class="tz-option" type="button" role="option" data-tz="America/Los_Angeles" aria-selected="false">America/Los_Angeles <small>PT</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="America/Sao_Paulo" aria-selected="false">America/Sao_Paulo <small>BRT</small></button>
+              <button class="tz-option" type="button" role="option" data-tz="Australia/Sydney" aria-selected="false">Australia/Sydney <small>AEST</small></button>
               <button class="tz-option" type="button" role="option" data-tz="Pacific/Auckland" aria-selected="false">Pacific/Auckland <small>NZ</small></button>
             </div>
           </div>
           <div class="tz-custom">
-            <input id="tz-custom" type="text" placeholder="Other IANA zone, e.g. Europe/Paris" autocomplete="off" spellcheck="false" aria-label="Custom IANA time zone">
+            <input id="tz-custom" type="text" placeholder="Other IANA zone, e.g. Europe/Paris" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Custom IANA time zone">
             <button id="tz-apply" type="button">Set</button>
           </div>
           <p class="tz-error" id="tz-error" role="status"></p>

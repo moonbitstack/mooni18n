@@ -53,23 +53,32 @@
       return false;
     }
   }
-  function hourIn(zoneName) {
+  function clockParts(zoneName) {
+    var hour = 0;
+    var minute = 0;
     try {
       var parts = new Intl.DateTimeFormat("en-US", {
         timeZone: zoneName,
         hour: "2-digit",
+        minute: "2-digit",
         hour12: false
       }).formatToParts(new Date());
-      var hourPart = null;
       for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === "hour") hourPart = parts[i];
+        if (parts[i].type === "hour") hour = parseInt(parts[i].value, 10);
+        if (parts[i].type === "minute") minute = parseInt(parts[i].value, 10);
       }
-      var n = hourPart ? parseInt(hourPart.value, 10) : new Date().getHours();
-      if (n === 24) n = 0;
-      return n;
     } catch (e) {
-      return new Date().getHours();
+      var now = new Date();
+      hour = now.getHours();
+      minute = now.getMinutes();
     }
+    if (hour === 24) hour = 0;
+    if (!isFinite(hour)) hour = 0;
+    if (!isFinite(minute)) minute = 0;
+    return { hour: hour, minute: minute };
+  }
+  function hourIn(zoneName) {
+    return clockParts(zoneName).hour;
   }
   function resolve() {
     if (mode === "light") return "light";
@@ -79,6 +88,21 @@
       return h >= 7 && h < 19 ? "light" : "dark";
     }
     return media && media.matches ? "dark" : "light";
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function updateClock() {
+    var parts = clockParts(zone());
+    var text = pad2(parts.hour) + ":" + pad2(parts.minute);
+    var clocks = document.querySelectorAll("[data-tz-clock]");
+    for (var i = 0; i < clocks.length; i++) clocks[i].textContent = text;
+    var pct = ((parts.hour * 60 + parts.minute) / 1440) * 100;
+    var marks = document.querySelectorAll("[data-tz-now]");
+    for (var j = 0; j < marks.length; j++) {
+      marks[j].style.left = pct.toFixed(2) + "%";
+    }
   }
 
   function syncControls() {
@@ -101,9 +125,9 @@
     for (var k = 0; k < names.length; k++) {
       names[k].textContent = modeName + " · " + zone();
     }
-    var zoneValue = document.querySelector("[data-tz-value]");
-    if (zoneValue) {
-      zoneValue.textContent = tz ? tz : "Local · " + localTz();
+    var zoneValues = document.querySelectorAll("[data-tz-value]");
+    for (var z = 0; z < zoneValues.length; z++) {
+      zoneValues[z].textContent = tz ? tz : "Local · " + localTz();
     }
     var options = document.querySelectorAll("[data-tz]");
     for (var m = 0; m < options.length; m++) {
@@ -111,6 +135,7 @@
       options[m].classList.toggle("is-active", active);
       options[m].setAttribute("aria-selected", String(active));
     }
+    updateClock();
   }
 
   function setMode(next) {
@@ -134,18 +159,25 @@
     return true;
   }
 
-  function closeList() {
+  function closeList(restoreFocus) {
     var list = document.getElementById("tz-list");
     var btn = document.getElementById("tz-btn");
     if (list) list.hidden = true;
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (btn) {
+      btn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) btn.focus();
+    }
   }
-  function closePanel() {
+  function closePanel(restoreFocus) {
     var panel = document.getElementById("lighting-panel");
     var btn = document.getElementById("lighting-btn");
-    if (panel) panel.hidden = true;
+    if (panel) {
+      var inside = panel.contains(document.activeElement);
+      panel.hidden = true;
+      if ((restoreFocus || inside) && btn) btn.focus();
+    }
     if (btn) btn.setAttribute("aria-expanded", "false");
-    closeList();
+    closeList(false);
   }
 
   function wire() {
@@ -159,7 +191,11 @@
         var next = panel.hidden;
         panel.hidden = !next;
         openBtn.setAttribute("aria-expanded", String(next));
-        if (!next) closeList();
+        if (next) {
+          updateClock();
+        } else {
+          closeList(false);
+        }
       });
       panel.addEventListener("click", function (event) { event.stopPropagation(); });
     }
@@ -173,41 +209,87 @@
 
     var tzBtn = document.getElementById("tz-btn");
     var tzList = document.getElementById("tz-list");
+    var opts = tzList ? Array.prototype.slice.call(tzList.querySelectorAll(".tz-option")) : [];
+    function openList(focusOption) {
+      if (!tzList) return;
+      tzList.hidden = false;
+      if (tzBtn) tzBtn.setAttribute("aria-expanded", "true");
+      if (focusOption) {
+        var activeOption = tzList.querySelector(".tz-option.is-active") || opts[0];
+        if (activeOption) activeOption.focus();
+      }
+    }
     if (tzBtn && tzList) {
       tzBtn.addEventListener("click", function (event) {
         event.stopPropagation();
-        var next = tzList.hidden;
-        tzList.hidden = !next;
-        tzBtn.setAttribute("aria-expanded", String(next));
+        if (tzList.hidden) openList(false);
+        else closeList(false);
       });
-      var opts = tzList.querySelectorAll(".tz-option");
+      tzBtn.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          openList(true);
+        }
+      });
       for (var j = 0; j < opts.length; j++) {
         opts[j].addEventListener("click", function (event) {
           event.stopPropagation();
           setTz(this.getAttribute("data-tz"));
-          closeList();
+          closeList(true);
         });
       }
+      tzList.addEventListener("keydown", function (event) {
+        var index = opts.indexOf(document.activeElement);
+        if (index === -1) return;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          var step = event.key === "ArrowDown" ? 1 : -1;
+          opts[(index + step + opts.length) % opts.length].focus();
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          opts[0].focus();
+        } else if (event.key === "End") {
+          event.preventDefault();
+          opts[opts.length - 1].focus();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closeList(true);
+        }
+      });
     }
 
     var custom = document.getElementById("tz-custom");
     var apply = document.getElementById("tz-apply");
     var error = document.getElementById("tz-error");
+    function clearCustomError() {
+      if (error) error.textContent = "";
+      if (custom) {
+        custom.classList.remove("has-error");
+        custom.removeAttribute("aria-invalid");
+      }
+    }
+    function showCustomError(message) {
+      if (error) error.textContent = message;
+      if (custom) {
+        custom.classList.add("has-error");
+        custom.setAttribute("aria-invalid", "true");
+      }
+    }
     function applyCustom() {
       if (!custom) return;
       var value = custom.value.trim();
       if (!value) {
-        if (error) error.textContent = "Enter an IANA zone, for example Europe/Paris.";
+        showCustomError("Enter an IANA zone, for example Europe/Paris.");
         return;
       }
       if (!validTz(value)) {
-        if (error) error.textContent = "Unknown IANA time zone: " + value;
+        showCustomError("Unknown IANA time zone: " + value);
         return;
       }
       setTz(value);
-      if (error) error.textContent = "";
+      clearCustomError();
       custom.value = "";
-      closeList();
+      closeList(false);
     }
     if (apply) apply.addEventListener("click", applyCustom);
     if (custom) {
@@ -217,14 +299,21 @@
           applyCustom();
         }
       });
+      custom.addEventListener("input", clearCustomError);
     }
 
     document.addEventListener("click", function () {
-      var list = document.getElementById("tz-list");
-      if (list && !list.hidden) closeList();
+      closePanel(false);
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closePanel();
+      if (event.key !== "Escape") return;
+      var list = document.getElementById("tz-list");
+      if (list && !list.hidden) {
+        closeList(true);
+        return;
+      }
+      var openPanelEl = document.getElementById("lighting-panel");
+      if (openPanelEl && !openPanelEl.hidden) closePanel(true);
     });
   }
 
@@ -244,9 +333,15 @@
     if (media.addEventListener) media.addEventListener("change", onMedia);
     else if (media.addListener) media.addListener(onMedia);
   }
-  setInterval(function () { if (mode === "scheduled") syncControls(); }, 30000);
+  setInterval(function () {
+    if (mode === "scheduled") syncControls();
+    else updateClock();
+  }, 20000);
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden && mode === "scheduled") syncControls();
+    if (!document.hidden) {
+      if (mode === "scheduled") syncControls();
+      else updateClock();
+    }
   });
 
   if (document.readyState === "loading") {
