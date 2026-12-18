@@ -108,7 +108,10 @@
         <a class="btn btn-solid" href="guide.html">Read the guide</a>
         <a class="btn btn-outline" href="workbench.html">Open the workbench</a>
       </div>
-      <div class="install-plate"><b>moon add</b> moonbitstack/mooni18n</div>
+      <button class="install-plate" type="button" data-copy-text="moon add moonbitstack/mooni18n" title="Copy the install command">
+        <b>moon add</b> moonbitstack/mooni18n
+        <span class="install-copy" aria-hidden="true">COPY</span>
+      </button>
     </div>
 
     <div class="departure-board" aria-label="Live locale negotiation board">
@@ -120,11 +123,11 @@
         <div class="db-fields">
           <div class="field">
             <label for="home-accept">Accept-Language</label>
-            <input id="home-accept" type="text" autocapitalize="off" autocorrect="off" value="es-ES;q=0.4, zh-CN;q=0.9, en;q=0.8" autocomplete="off" spellcheck="false">
+            <input id="home-accept" type="text" autocapitalize="off" autocorrect="off" value="ja-JP;q=0.9, en;q=0.6" autocomplete="off" spellcheck="false">
           </div>
           <div class="field">
             <label for="home-supported">Supported tags</label>
-            <input id="home-supported" type="text" autocapitalize="off" autocorrect="off" value="en-GB, zh-Hans, fr-FR" autocomplete="off" spellcheck="false">
+            <input id="home-supported" type="text" autocapitalize="off" autocorrect="off" value="en-GB, ja-JP, zh-Hans, ar-EG, ru-RU, fr-FR, pl-PL, cy-GB" autocomplete="off" spellcheck="false">
           </div>
           <div class="field">
             <label for="home-count">Count</label>
@@ -137,22 +140,28 @@
             <span class="now-value" id="home-selected" aria-live="polite">&mdash;</span>
             <span class="now-flag" id="home-flag">WAITING</span>
           </div>
-          <div class="db-flaps" id="home-flaps" aria-hidden="true">
-            <span class="db-flap" data-cat="zero">zero</span>
-            <span class="db-flap" data-cat="one">one</span>
-            <span class="db-flap" data-cat="two">two</span>
-            <span class="db-flap" data-cat="few">few</span>
-            <span class="db-flap" data-cat="many">many</span>
-            <span class="db-flap" data-cat="other">other</span>
+          <div class="db-flaps" id="home-flaps" role="group" aria-label="Plural categories — choose one to jump to a sample count">
+            <button class="db-flap" type="button" data-cat="zero" aria-pressed="false" title="Jump to a count with the zero category">zero</button>
+            <button class="db-flap" type="button" data-cat="one" aria-pressed="false" title="Jump to a count with the one category">one</button>
+            <button class="db-flap" type="button" data-cat="two" aria-pressed="false" title="Jump to a count with the two category">two</button>
+            <button class="db-flap" type="button" data-cat="few" aria-pressed="false" title="Jump to a count with the few category">few</button>
+            <button class="db-flap" type="button" data-cat="many" aria-pressed="false" title="Jump to a count with the many category">many</button>
+            <button class="db-flap" type="button" data-cat="other" aria-pressed="false" title="Jump to a count with the other category">other</button>
           </div>
-          <p class="db-message" id="home-message" aria-live="polite">Compiling the demo&hellip;</p>
+          <p class="db-message" id="home-message" aria-live="polite" lang="en" dir="ltr">Compiling the demo&hellip;</p>
           <div class="db-prefs" id="home-prefs"></div>
           <div class="db-presets" role="group" aria-label="Board presets">
             <span class="db-preset-label">Routes</span>
-            <button class="preset-chip" type="button" data-home-preset="default" aria-pressed="false">Default</button>
-            <button class="preset-chip" type="button" data-home-preset="ar" aria-pressed="false">Arabic gates</button>
-            <button class="preset-chip" type="button" data-home-preset="fallback" aria-pressed="false">Fallback lane</button>
+            <button class="preset-chip" type="button" data-home-preset="ja" aria-pressed="false" title="Japanese route — ja-JP">Japanese</button>
+            <button class="preset-chip" type="button" data-home-preset="zh" aria-pressed="false" title="Simplified Chinese route — zh-Hans">Chinese</button>
+            <button class="preset-chip" type="button" data-home-preset="hant" aria-pressed="false" title="Traditional Chinese route — zh-Hant">Traditional</button>
+            <button class="preset-chip" type="button" data-home-preset="ar" aria-pressed="false" title="Arabic route — ar-EG">Arabic</button>
+            <button class="preset-chip" type="button" data-home-preset="ru" aria-pressed="false" title="Russian route — ru-RU">Russian</button>
+            <button class="preset-chip" type="button" data-home-preset="pl" aria-pressed="false" title="Polish route — pl-PL">Polish</button>
+            <button class="preset-chip" type="button" data-home-preset="cy" aria-pressed="false" title="Welsh route — cy-GB">Welsh</button>
+            <button class="preset-chip" type="button" data-home-preset="fallback" aria-pressed="false" title="No preference fits — fallback to en-GB">Fallback</button>
           </div>
+          <p class="board-tip" id="home-tip" role="status" aria-live="polite"></p>
           <div class="engine-line" data-engine-status><b>ENGINE LOADING</b> <span>compiled from MoonBit</span></div>
         </div>
       </div>
@@ -167,30 +176,34 @@
       <span class="meta">What the library does</span>
     </div>
     <div class="route-map">
-      <div class="route-stop signal">
+      <a class="route-stop signal" href="guide.html#negotiate" aria-label="Stop 01: locale negotiation — read Guide stop 02">
         <div class="stop-top"><span class="stop-code">STOP 01</span><span class="stop-dot"></span></div>
         <h3>Locale negotiation</h3>
         <p>Parse BCP 47 tags, honour q-weights, match exact, language and script, or language, and fall back cleanly when nothing fits.</p>
         <code>@mooni18n.negotiate_locale</code>
-      </div>
-      <div class="route-stop">
+        <span class="stop-go"><span>Guide 02</span><b aria-hidden="true">&rarr;</b></span>
+      </a>
+      <a class="route-stop" href="guide.html#plurals" aria-label="Stop 02: plural rules — read Guide stop 03">
         <div class="stop-top"><span class="stop-code">STOP 02</span><span class="stop-dot"></span></div>
         <h3>Plural rules</h3>
         <p>Cardinal and ordinal categories for Arabic, Czech, Welsh, German, English, French, Polish, Russian, and East Asian languages.</p>
         <code>@mooni18n.cardinal</code>
-      </div>
-      <div class="route-stop">
+        <span class="stop-go"><span>Guide 03</span><b aria-hidden="true">&rarr;</b></span>
+      </a>
+      <a class="route-stop" href="guide.html#format" aria-label="Stop 03: message catalogs — read Guide stop 04">
         <div class="stop-top"><span class="stop-code">STOP 03</span><span class="stop-dot"></span></div>
         <h3>Message catalogs</h3>
         <p>ICU-style patterns with plural branches and named arguments; GNU gettext <code>.po</code> and Project Fluent <code>.ftl</code> parsers feed a catalog.</p>
         <code>@mooni18n.format_icu</code>
-      </div>
-      <div class="route-stop">
+        <span class="stop-go"><span>Guide 04</span><b aria-hidden="true">&rarr;</b></span>
+      </a>
+      <a class="route-stop" href="guide.html#own" aria-label="Stop 04: open contracts — read Guide stop 07">
         <div class="stop-top"><span class="stop-code">STOP 04</span><span class="stop-dot"></span></div>
         <h3>Open contracts</h3>
         <p>Implement <code>Catalog</code> for your own message source and register inline formatters. The core stays zero-I/O and open.</p>
         <code>@mooni18n.Catalog</code>
-      </div>
+        <span class="stop-go"><span>Guide 07</span><b aria-hidden="true">&rarr;</b></span>
+      </a>
     </div>
   </section>
 

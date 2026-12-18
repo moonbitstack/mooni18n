@@ -92,6 +92,35 @@
       }
     });
   }
+  // Copy-to-clipboard command plates (for example the install command).
+  var copyPlates = document.querySelectorAll("[data-copy-text]");
+  for (var p = 0; p < copyPlates.length; p++) {
+    copyPlates[p].addEventListener("click", function () {
+      var plate = this;
+      var text = plate.getAttribute("data-copy-text") || "";
+      var badge = plate.querySelector(".install-copy");
+      var original = badge ? badge.textContent : "COPY";
+      var finish = function () {
+        plate.classList.add("is-copied");
+        if (badge) badge.textContent = "COPIED";
+        clearTimeout(plate._copyTimer);
+        plate._copyTimer = setTimeout(function () {
+          plate.classList.remove("is-copied");
+          if (badge) badge.textContent = original;
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish, function () {
+          fallbackCopy(text);
+          finish();
+        });
+      } else {
+        fallbackCopy(text);
+        finish();
+      }
+    });
+  }
+
   function fallbackCopy(text) {
     var area = document.createElement("textarea");
     area.value = text;

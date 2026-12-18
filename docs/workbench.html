@@ -120,17 +120,25 @@
           <div>
             <div class="field">
               <label for="wb-accept">Accept-Language header</label>
-              <input id="wb-accept" type="text" autocapitalize="off" autocorrect="off" value="es-ES;q=0.4, zh-CN;q=0.9, en;q=0.8" autocomplete="off" spellcheck="false">
+              <input id="wb-accept" type="text" autocapitalize="off" autocorrect="off" value="ja-JP;q=0.9, ru;q=0.6, en;q=0.4" autocomplete="off" spellcheck="false">
             </div>
             <div class="field">
               <label for="wb-supported">Supported BCP 47 tags (comma or newline separated)</label>
-              <textarea id="wb-supported" rows="3" spellcheck="false">en-GB, zh-Hans, fr-FR, ar, ru</textarea>
+              <textarea id="wb-supported" rows="3" spellcheck="false">en-GB, ja-JP, zh-Hans, ar-EG, ru-RU, fr-FR, pl-PL, cy-GB</textarea>
             </div>
             <div class="field">
               <label for="wb-fallback">Fallback locale</label>
               <input id="wb-fallback" type="text" autocapitalize="off" autocorrect="off" value="en-GB" autocomplete="off" spellcheck="false">
             </div>
-            <p class="note"><strong>How to read it:</strong> preferences are weighed by <code>q</code>. <code>selected</code> wins, <code>served</code> matches another supported locale, <code>fallback</code> falls through, and <code>dropped</code> has <code>q=0</code>.</p>
+            <div class="locale-chips" role="group" aria-label="Negotiation route presets">
+              <span class="locale-chip-label">Routes</span>
+              <button class="locale-chip" type="button" data-route-preset="ja" aria-pressed="false" title="Japanese route — ja-JP">Japanese</button>
+              <button class="locale-chip" type="button" data-route-preset="zh" aria-pressed="false" title="Chinese route — zh-Hans">Chinese</button>
+              <button class="locale-chip" type="button" data-route-preset="ar" aria-pressed="false" title="Arabic route — ar-EG">Arabic</button>
+              <button class="locale-chip" type="button" data-route-preset="ru" aria-pressed="false" title="Russian route — ru-RU">Russian</button>
+              <button class="locale-chip" type="button" data-route-preset="fallback" aria-pressed="false" title="No preference fits — fallback to en-GB">Fallback</button>
+            </div>
+            <p class="note"><strong>How to read it:</strong> preferences are weighed by <code>q</code>. <code>selected</code> wins, <code>served</code> matches another supported locale, <code>fallback</code> falls through, and <code>dropped</code> has <code>q=0</code>. Click a preference to lift it to top priority, or a supported tag to make it the fallback.</p>
           </div>
           <div class="wb-result">
             <div class="now-serving">
@@ -158,15 +166,16 @@
       <div class="panel-body">
         <div class="plural-layout">
           <div>
-            <div class="flap-board" id="wb-flaps" aria-label="Six plural categories">
-              <div class="flap" data-cat="zero"><span class="cat">zero</span><span class="word">Zero</span><span class="hint">0</span></div>
-              <div class="flap" data-cat="one"><span class="cat">one</span><span class="word">One</span><span class="hint">1</span></div>
-              <div class="flap" data-cat="two"><span class="cat">two</span><span class="word">Two</span><span class="hint">2</span></div>
-              <div class="flap" data-cat="few"><span class="cat">few</span><span class="word">Few</span><span class="hint">3</span></div>
-              <div class="flap" data-cat="many"><span class="cat">many</span><span class="word">Many</span><span class="hint">11</span></div>
-              <div class="flap" data-cat="other"><span class="cat">other</span><span class="word">Other</span><span class="hint">100</span></div>
+            <div class="flap-board" id="wb-flaps" role="group" aria-label="Six plural categories — choose one to jump to a sample count">
+              <button class="flap" type="button" data-cat="zero" aria-pressed="false" title="Set count to a value with the zero category"><span class="cat">zero</span><span class="word">Zero</span><span class="hint">0</span></button>
+              <button class="flap" type="button" data-cat="one" aria-pressed="false" title="Set count to a value with the one category"><span class="cat">one</span><span class="word">One</span><span class="hint">1</span></button>
+              <button class="flap" type="button" data-cat="two" aria-pressed="false" title="Set count to a value with the two category"><span class="cat">two</span><span class="word">Two</span><span class="hint">2</span></button>
+              <button class="flap" type="button" data-cat="few" aria-pressed="false" title="Set count to a value with the few category"><span class="cat">few</span><span class="word">Few</span><span class="hint">3</span></button>
+              <button class="flap" type="button" data-cat="many" aria-pressed="false" title="Set count to a value with the many category"><span class="cat">many</span><span class="word">Many</span><span class="hint">11</span></button>
+              <button class="flap" type="button" data-cat="other" aria-pressed="false" title="Set count to a value with the other category"><span class="cat">other</span><span class="word">Other</span><span class="hint">100</span></button>
             </div>
-            <p class="note"><strong>Six categories:</strong> <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>. The active flap is the category <code>cardinal(locale, count)</code> returns.</p>
+            <p class="board-tip" id="wb-plural-tip" role="status" aria-live="polite"></p>
+            <p class="note"><strong>Six categories:</strong> <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>. The active flap is the category <code>cardinal(locale, count)</code> returns. Each flap shows the smallest count that reaches its category for the current locale; dimmed flaps are unused by that locale.</p>
           </div>
           <div>
             <div class="field-row">
@@ -178,6 +187,19 @@
                 <label for="wb-count">Count</label>
                 <input id="wb-count" type="number" value="3" min="0" max="999" step="1">
               </div>
+            </div>
+            <div class="locale-chips" role="group" aria-label="Plural locale samples">
+              <span class="locale-chip-label">Locales</span>
+              <button class="locale-chip is-active" type="button" data-locale-target="wb-locale" data-locale="ar" aria-pressed="true" title="Arabic plural rules">ar</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="cy" aria-pressed="false" title="Welsh plural rules">cy</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="ru" aria-pressed="false" title="Russian plural rules">ru</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="pl" aria-pressed="false" title="Polish plural rules">pl</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="cs" aria-pressed="false" title="Czech plural rules">cs</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="fr" aria-pressed="false" title="French plural rules">fr</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="de" aria-pressed="false" title="German plural rules">de</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="en" aria-pressed="false" title="English plural rules">en</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="ja" aria-pressed="false" title="Japanese plural rules">ja</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-locale" data-locale="zh-Hans" aria-pressed="false" title="Simplified Chinese plural rules">zh-Hans</button>
             </div>
             <div class="readout-grid">
               <div class="readout-box"><span class="label">Cardinal</span><strong id="wb-cardinal" aria-live="polite">&mdash;</strong></div>
@@ -207,12 +229,25 @@
             <div class="field-row">
               <div class="field">
                 <label for="wb-cat-locale">Locale tag</label>
-                <input id="wb-cat-locale" type="text" autocapitalize="off" autocorrect="off" value="zh-Hans" autocomplete="off" spellcheck="false">
+                <input id="wb-cat-locale" type="text" autocapitalize="off" autocorrect="off" value="ja" autocomplete="off" spellcheck="false">
               </div>
               <div class="field">
                 <label for="wb-cat-count">Count</label>
                 <input id="wb-cat-count" type="number" value="3" min="0" max="999" step="1">
               </div>
+            </div>
+            <div class="locale-chips" role="group" aria-label="Catalog locale samples">
+              <span class="locale-chip-label">Samples</span>
+              <button class="locale-chip is-active" type="button" data-locale-target="wb-cat-locale" data-locale="ja" aria-pressed="true" title="Load the Japanese PO, FTL and ICU samples">ja</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="zh-Hans" aria-pressed="false" title="Load the Simplified Chinese PO, FTL and ICU samples">zh-Hans</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="ar" aria-pressed="false" title="Load the Arabic PO, FTL and ICU samples">ar</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="ru" aria-pressed="false" title="Load the Russian PO, FTL and ICU samples">ru</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="pl" aria-pressed="false" title="Load the Polish PO, FTL and ICU samples">pl</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="cs" aria-pressed="false" title="Load the Czech PO, FTL and ICU samples">cs</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="cy" aria-pressed="false" title="Load the Welsh PO, FTL and ICU samples">cy</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="fr" aria-pressed="false" title="Load the French PO, FTL and ICU samples">fr</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="de" aria-pressed="false" title="Load the German PO, FTL and ICU samples">de</button>
+              <button class="locale-chip" type="button" data-locale-target="wb-cat-locale" data-locale="en" aria-pressed="false" title="Load the English PO, FTL and ICU samples">en</button>
             </div>
             <div class="field">
               <label for="wb-cat-name">Name argument</label>
@@ -224,20 +259,20 @@
             </div>
             <div class="field" data-kind-show="po">
               <label for="wb-po-source">gettext .po source</label>
-              <textarea id="wb-po-source" class="catalog-source" rows="8" spellcheck="false">msgid "hello"
-msgstr "你好，{name}"
+              <textarea id="wb-po-source" class="catalog-source" rows="8" spellcheck="false" dir="auto">msgid "hello"
+msgstr "こんにちは、{name}"
 
 msgid "files"
-msgstr "{count, plural, other{# 个文件}}"</textarea>
+msgstr "{count, plural, other{# 件のファイル}}"</textarea>
             </div>
             <div class="field" data-kind-show="ftl" hidden>
               <label for="wb-ftl-source">Project Fluent .ftl source</label>
-              <textarea id="wb-ftl-source" class="catalog-source" rows="8" spellcheck="false">welcome = Hello { $name }
-files = {count, plural, one{# file} other{# files}}</textarea>
+              <textarea id="wb-ftl-source" class="catalog-source" rows="8" spellcheck="false" dir="auto">welcome = こんにちは、{ $name }
+files = {count, plural, other{# 件のファイル}}</textarea>
             </div>
             <div class="field" data-kind-show="icu" hidden>
               <label for="wb-icu-pattern">ICU pattern</label>
-              <textarea id="wb-icu-pattern" class="catalog-source" rows="8" spellcheck="false">Hi {name}, {count, plural, one{# item} other{# items}}.</textarea>
+              <textarea id="wb-icu-pattern" class="catalog-source" rows="8" spellcheck="false" dir="auto">こんにちは、{name}。{count, plural, other{# 件のアイテム}}</textarea>
             </div>
           </div>
           <div class="catalog-out">
@@ -248,7 +283,7 @@ files = {count, plural, one{# file} other{# files}}</textarea>
             <div class="catalog-formatted" id="wb-cat-formatted" aria-live="polite">&mdash;</div>
           </div>
         </div>
-        <p class="note"><strong>Note:</strong> in PO or FTL mode the entry is fetched through <code>Catalog::lookup</code> and then formatted with <code>format_icu</code>. In ICU mode the pattern goes straight to <code>format_icu</code> with <code>count</code> and <code>{name}</code>.</p>
+        <p class="note"><strong>Note:</strong> in PO or FTL mode the entry is fetched through <code>Catalog::lookup</code> and then formatted with <code>format_icu</code>. In ICU mode the pattern goes straight to <code>format_icu</code> with <code>count</code> and <code>{name}</code>. Each sample chip loads matching PO, FTL and ICU text for that locale; edit the source to try your own.</p>
       </div>
     </section>
   </div>
