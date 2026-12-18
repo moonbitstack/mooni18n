@@ -268,10 +268,16 @@ def check_structure():
         fail("logo.svg must be a standalone SVG with xmlns")
     if "viewBox=" not in logo:
         fail("logo.svg missing viewBox")
-    if "<rect" in logo:
-        fail("logo.svg must not use a boxed container")
-    if logo.count("<path") < 2 or "C" not in logo:
-        fail("logo.svg should carry smooth cubic curves")
+    if "<title>" not in logo or "i18n" not in logo:
+        fail("logo.svg must carry a title naming i18n")
+    if logo.count('class="spine ') != 4:
+        fail("logo.svg must draw four book spines")
+    if "Q" not in logo or "C" not in logo:
+        fail("logo.svg should carry rounded spine tops and curved letters")
+    if "prefers-color-scheme: dark" not in logo:
+        fail("logo.svg should adapt to dark colour schemes")
+    if "<image" in logo or "href=" in logo:
+        fail("logo.svg must be self-contained")
     gitignore = read(ROOT / ".gitignore")
     if "docs/engine/" not in gitignore:
         fail(".gitignore must ignore docs/engine/")

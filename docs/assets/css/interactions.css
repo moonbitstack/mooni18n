@@ -49,12 +49,12 @@ pre, code, input, textarea { cursor: text; }
 .brand { transition: background .2s ease; }
 .brand:hover { background: color-mix(in srgb, var(--brand-bg) 84%, var(--jade)); }
 .brand:active { background: color-mix(in srgb, var(--brand-bg) 72%, var(--jade)); }
-.logo-arm, .logo-dot, .logo-stem { transition: transform .38s var(--ease-out); }
-.logo-arm { transform-box: view-box; transform-origin: 20px 58px; }
-.logo-dot { transform-box: view-box; transform-origin: 20px 18px; }
-.brand:hover .logo-arm, .brand:focus-visible .logo-arm { transform: translate(2px, -1px); }
-.brand:hover .logo-dot, .brand:focus-visible .logo-dot { transform: translateY(-2px) scale(1.07); }
-.brand:active .logo-arm { transform: translate(1px, 0); }
+.brand-mark .spine { transition: transform .34s var(--ease-out); }
+.brand:hover .brand-mark .s1, .brand:focus-visible .brand-mark .s1 { transform: translateY(-2.4px); }
+.brand:hover .brand-mark .s2, .brand:focus-visible .brand-mark .s2 { transform: translateY(-3.4px); transition-delay: .045s; }
+.brand:hover .brand-mark .s3, .brand:focus-visible .brand-mark .s3 { transform: translateY(-2px); transition-delay: .09s; }
+.brand:hover .brand-mark .s4, .brand:focus-visible .brand-mark .s4 { transform: translateY(-3px); transition-delay: .135s; }
+.brand:active .brand-mark .spine { transform: translateY(0); transition-delay: 0s; }
 
 .top-nav a { transition: background .18s ease, color .18s ease; }
 .top-nav a:not([aria-current="page"]):hover {
@@ -587,6 +587,7 @@ pre, code, input, textarea { cursor: text; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   main { animation: none !important; }
+  .brand-mark .spine { transition: none; }
   .lp-now { transition: none; }
   html { scroll-behavior: auto; }
 }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API reference — mooni18n</title>
 <meta name="description" content="Complete API reference for the five mooni18n packages: Locale, negotiate_locale, PluralCategory, Catalog, MapCatalog, FormatterRegistry, cardinal, ordinal, format_icu, parse_po, parse_ftl and the proved laws.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='20' cy='18' r='8' fill='%23ffc61a'/%3E%3Cpath d='M20 38V78' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M20 58C33 58 47 53.4 64 50' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round'/%3E%3Cpath d='M66.4 37.6L85 47.5L70 62.3' fill='none' stroke='%23128875' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%230b1f1a'/%3E%3Cpath fill='%23ffc61a' d='M4 20.6Q4 17 7.6 17H19.8Q23.4 17 23.4 20.6V82H4Z'/%3E%3Cpath fill='%23e8f2ed' d='M25.6 15.6Q25.6 12 29.2 12H42.4Q46 12 46 15.6V82H25.6Z'/%3E%3Cpath fill='%230f8a73' d='M48.2 23.6Q48.2 20 51.8 20H65Q68.6 20 68.6 23.6V82H48.2Z'/%3E%3Cpath fill='%23ffc61a' d='M70.8 18.6Q70.8 15 74.4 15H88.4Q92 15 92 18.6V82H70.8Z'/%3E%3Cpath fill='none' stroke='%2306130f' stroke-opacity='.26' stroke-width='1.3' d='M4 24.5H23.4M4 73H23.4M25.6 19.5H46M25.6 73H46M48.2 27.5H68.6M48.2 73H68.6M70.8 22.5H92M70.8 73H92'/%3E%3Crect x='10.8' y='34' width='5.8' height='5.8' fill='%231b1400'/%3E%3Crect x='10.8' y='42.8' width='5.8' height='19.2' fill='%231b1400'/%3E%3Cpath fill='%230b1f1a' transform='translate(35.8 34)' d='M-5.1 8.4L1 0H4.8V28H-0.7V9.6L-5.1 13.5Z'/%3E%3Cg transform='translate(58.4 34)' fill='%23f3f8f5'%3E%3Cpath fill-rule='evenodd' d='M-4.6 0H4.6A3.2 3.2 0 0 1 7.8 3.2V9.8A3.2 3.2 0 0 1 4.6 13H-4.6A3.2 3.2 0 0 1 -7.8 9.8V3.2A3.2 3.2 0 0 1 -4.6 0ZM-2.1 3.6H2.1A1.2 1.2 0 0 1 3.3 4.8V8.2A1.2 1.2 0 0 1 2.1 9.4H-2.1A1.2 1.2 0 0 1 -3.3 8.2V4.8A1.2 1.2 0 0 1 -2.1 3.6Z'/%3E%3Cpath fill-rule='evenodd' d='M-4.8 12.9H4.8A3 3 0 0 1 7.8 15.9V24.8A3.2 3.2 0 0 1 4.6 28H-4.6A3.2 3.2 0 0 1 -7.8 24.8V15.9A3 3 0 0 1 -4.8 12.9ZM-1.8 17.1H1.8A1.2 1.2 0 0 1 3 18.3V22.8A1.2 1.2 0 0 1 1.8 24H-1.8A1.2 1.2 0 0 1 -3 22.8V18.3A1.2 1.2 0 0 1 -1.8 17.1Z'/%3E%3C/g%3E%3Cpath fill='%231b1400' transform='translate(81.4 34)' d='M-7.9 28V13.9C-7.9 9.6 -5.6 7.4 -1.6 7.4H1.6C5.6 7.4 7.9 9.6 7.9 13.9V28H2.6V14.8C2.6 13.4 1.9 12.6 0.5 12.6H-0.5C-1.9 12.6 -2.6 13.4 -2.6 14.8V28Z'/%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,12 +21,30 @@
   <div class="masthead">
     <a class="brand" href="index.html" aria-label="mooni18n home">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 96 96" fill="none">
-          <circle class="logo-dot" cx="20" cy="18" r="8" fill="#ffc61a"/>
-          <path class="logo-stem" d="M20 38V78" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
-          <g class="logo-arm">
-            <path d="M20 58C33 58 47 53.4 64 50" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round"/>
-            <path d="M66.4 37.6L85 47.5L70 62.3" stroke="#5ad7b8" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 96 96">
+          <g class="spine s1">
+            <path class="lg-amber" d="M4 20.6Q4 17 7.6 17H19.8Q23.4 17 23.4 20.6V82H4Z"/>
+            <path class="lg-band" d="M4 24.5H23.4M4 73H23.4"/>
+            <rect class="lg-on-amber" x="10.8" y="34" width="5.8" height="5.8"/>
+            <rect class="lg-on-amber" x="10.8" y="42.8" width="5.8" height="19.2"/>
+          </g>
+          <g class="spine s2">
+            <path class="lg-paper" d="M25.6 15.6Q25.6 12 29.2 12H42.4Q46 12 46 15.6V82H25.6Z"/>
+            <path class="lg-band" d="M25.6 19.5H46M25.6 73H46"/>
+            <path class="lg-on-paper" transform="translate(35.8 34)" d="M-5.1 8.4L1 0H4.8V28H-0.7V9.6L-5.1 13.5Z"/>
+          </g>
+          <g class="spine s3">
+            <path class="lg-jade" d="M48.2 23.6Q48.2 20 51.8 20H65Q68.6 20 68.6 23.6V82H48.2Z"/>
+            <path class="lg-band" d="M48.2 27.5H68.6M48.2 73H68.6"/>
+            <g class="lg-on-jade" transform="translate(58.4 34)">
+              <path fill-rule="evenodd" d="M-4.6 0H4.6A3.2 3.2 0 0 1 7.8 3.2V9.8A3.2 3.2 0 0 1 4.6 13H-4.6A3.2 3.2 0 0 1 -7.8 9.8V3.2A3.2 3.2 0 0 1 -4.6 0ZM-2.1 3.6H2.1A1.2 1.2 0 0 1 3.3 4.8V8.2A1.2 1.2 0 0 1 2.1 9.4H-2.1A1.2 1.2 0 0 1 -3.3 8.2V4.8A1.2 1.2 0 0 1 -2.1 3.6Z"/>
+              <path fill-rule="evenodd" d="M-4.8 12.9H4.8A3 3 0 0 1 7.8 15.9V24.8A3.2 3.2 0 0 1 4.6 28H-4.6A3.2 3.2 0 0 1 -7.8 24.8V15.9A3 3 0 0 1 -4.8 12.9ZM-1.8 17.1H1.8A1.2 1.2 0 0 1 3 18.3V22.8A1.2 1.2 0 0 1 1.8 24H-1.8A1.2 1.2 0 0 1 -3 22.8V18.3A1.2 1.2 0 0 1 -1.8 17.1Z"/>
+            </g>
+          </g>
+          <g class="spine s4">
+            <path class="lg-amber" d="M70.8 18.6Q70.8 15 74.4 15H88.4Q92 15 92 18.6V82H70.8Z"/>
+            <path class="lg-band" d="M70.8 22.5H92M70.8 73H92"/>
+            <path class="lg-on-amber" transform="translate(81.4 34)" d="M-7.9 28V13.9C-7.9 9.6 -5.6 7.4 -1.6 7.4H1.6C5.6 7.4 7.9 9.6 7.9 13.9V28H2.6V14.8C2.6 13.4 1.9 12.6 0.5 12.6H-0.5C-1.9 12.6 -2.6 13.4 -2.6 14.8V28Z"/>
           </g>
         </svg>
       </span>

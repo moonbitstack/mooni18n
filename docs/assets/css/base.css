@@ -207,6 +207,15 @@ code {
   flex: none;
 }
 .brand-mark svg { width: 100%; height: 100%; display: block; }
+.brand-mark .lg-amber { fill: #ffc61a; }
+.brand-mark .lg-paper { fill: #e8f2ed; }
+.brand-mark .lg-jade { fill: #0f8a73; }
+.brand-mark .lg-on-amber { fill: #1b1400; }
+.brand-mark .lg-on-paper { fill: #0b1f1a; }
+.brand-mark .lg-on-jade { fill: #f3f8f5; }
+.brand-mark .lg-band { fill: none; stroke: #06130f; stroke-width: 1.3; opacity: .26; }
+html[data-theme="dark"] .brand-mark .lg-jade { fill: #4cc7a7; }
+html[data-theme="dark"] .brand-mark .lg-on-jade { fill: #06130f; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-name {

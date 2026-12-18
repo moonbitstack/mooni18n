@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="mooni18n logo" width="88" height="88">
+<img src="docs/assets/logo.svg" alt="mooni18n logo — four book spines spelling i18n" width="88" height="88">
 
 # mooni18n
 
