@@ -356,14 +356,14 @@ pre, code, input, textarea { cursor: text; }
   margin-right: 2px;
 }
 .preset-chip {
-  padding: 4px 7px;
+  padding: 4px 5.5px;
   border: 1px solid var(--board-line);
   border-radius: 0;
   background: var(--board-2);
   color: var(--board-sub);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: .08em;
+  font-size: 8.5px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background .16s ease, color .16s ease, border-color .16s ease, transform .14s ease;
