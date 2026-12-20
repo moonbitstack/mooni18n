@@ -91,6 +91,10 @@ test "readme quick start" {
 - [Workbench](https://moonbitstack.github.io/mooni18n/workbench.html) — the compiled library running in the browser.
 - [mooncakes](https://mooncakes.io/docs/moonbitstack/mooni18n) — the published package.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
