@@ -7,7 +7,7 @@ on:
       - master
       - main
   schedule:
-    - cron: "7 6 1,16 * *"
+    - cron: "9 11 1,16 * *"
   workflow_dispatch:
 
 jobs:
