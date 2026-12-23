@@ -1,6 +1,6 @@
 name = "moonbitstack/mooni18n"
 
-version = "0.1.1"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -31,13 +31,14 @@ keywords = [
   "po",
   "catalog",
   "translation",
-  "moonbit",
+  "icu4x",
+  "formatjs",
 ]
 
 description = "Zero-I/O internationalisation and localisation library for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU/Fluent/PO message catalogs."
 
 import {
-  "moonbitstack/moonucd@0.2.2",
+  "moonbitstack/moonucd@0.3.0",
 }
 
 source = "src"
