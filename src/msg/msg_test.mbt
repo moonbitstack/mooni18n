@@ -106,3 +106,71 @@ test "po catalog lookup falls back from regional tag to language" {
   let gb_po = @msg.parse_po(en, "msgid \"color\"\nmsgstr \"colour\"\n")
   assert_eq(@spec.Catalog::lookup(gb_po, en_gb, "color"), Some("colour"))
 }
+
+///|
+test "format icu supports exact =N, select, selectordinal, and multiple blocks" {
+  let en = @spec.Locale::parse("en")
+  let pat = "{gender, select, female{She} male{He} other{They}} finished {rank, selectordinal, one{#st} two{#nd} few{#rd} other{#th}} with {n, plural, =0{no errors} one{# error} other{# errors}}."
+  let out1 = @msg.format_icu(
+    en,
+    pat,
+    Map([("gender", "female"), ("rank", "2"), ("n", "0")]),
+  )
+  assert_eq(out1, "She finished 2nd with no errors.")
+  let out2 = @msg.format_icu(
+    en,
+    pat,
+    Map([("gender", "male"), ("rank", "11"), ("n", "3")]),
+  )
+  assert_eq(out2, "He finished 11th with 3 errors.")
+}
+
+///|
+test "parse po reads msgctxt and indexed plural forms" {
+  let ru = @spec.Locale::parse("ru")
+  let po_src =
+    #|msgctxt "menu"
+    #|msgid "file"
+    #|msgid_plural "files"
+    #|msgstr[0] "файл"
+    #|msgstr[1] "файла"
+    #|msgstr[2] "файлов"
+  let cat = @msg.parse_po(ru, po_src)
+  let key = "menu\u{0004}file"
+  assert_eq(@spec.Catalog::lookup(cat, ru, key), Some("файл"))
+  assert_eq(@spec.Catalog::lookup_plural(cat, ru, key, One), Some("файл"))
+  assert_eq(@spec.Catalog::lookup_plural(cat, ru, key, Few), Some("файла"))
+  assert_eq(
+    @spec.Catalog::lookup_plural(cat, ru, key, Many),
+    Some("файлов"),
+  )
+}
+
+///|
+test "parse ftl and format ftl handle terms, attributes, and selectors" {
+  let en = @spec.Locale::parse("en")
+  let ftl =
+    #|-brand = MoonStack
+    #|emails =
+    #|    { $count ->
+    #|        [0] { -brand } has no unread emails.
+    #|        [one] { -brand } has 1 unread email for { $user }.
+    #|       *[other] { -brand } has { $count } unread emails for { $user }.
+    #|    }
+    #|    .title = Inbox ({ -brand })
+  let cat = @msg.parse_ftl(en, ftl)
+  let args = Map([("user", "Leo")])
+  assert_eq(
+    @msg.format_ftl(en, cat, "emails", args, count=0),
+    "MoonStack has no unread emails.",
+  )
+  assert_eq(
+    @msg.format_ftl(en, cat, "emails", args, count=1),
+    "MoonStack has 1 unread email for Leo.",
+  )
+  assert_eq(
+    @msg.format_ftl(en, cat, "emails", args, count=5),
+    "MoonStack has 5 unread emails for Leo.",
+  )
+  assert_eq(@msg.format_ftl(en, cat, "emails.title", args), "Inbox (MoonStack)")
+}

@@ -8,6 +8,8 @@ import {
 // Values
 pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
+pub fn format_ftl(@spec.Locale, &@spec.Catalog, String, Map[String, String], count? : Int32) -> String
+
 pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32) -> String
 
 pub fn negotiate_locale(String, ArrayView[@spec.Locale], @spec.Locale) -> @spec.Locale
@@ -17,6 +19,8 @@ pub fn ordinal(@spec.Locale, Int32) -> @spec.PluralCategory
 pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog
 
 pub fn parse_po(@spec.Locale, String) -> @spec.MapCatalog
+
+pub fn plural_categories(@spec.Locale) -> Array[@spec.PluralCategory]
 
 // Errors
 

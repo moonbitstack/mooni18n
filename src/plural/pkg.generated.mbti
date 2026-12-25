@@ -10,6 +10,8 @@ pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
 pub fn ordinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
+pub fn plural_categories(@spec.Locale) -> Array[@spec.PluralCategory]
+
 // Errors
 
 // Types and methods

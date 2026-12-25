@@ -10,7 +10,7 @@ pub using @spec {
 }
 
 ///|
-pub using @plural {cardinal, ordinal}
+pub using @plural {cardinal, ordinal, plural_categories}
 
 ///|
-pub using @msg {format_icu, parse_ftl, parse_po}
+pub using @msg {format_ftl, format_icu, parse_ftl, parse_po}

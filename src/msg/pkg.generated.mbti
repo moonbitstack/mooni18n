@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn format_ftl(@spec.Locale, &@spec.Catalog, String, Map[String, String], count? : Int32) -> String
+
 pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32) -> String
 
 pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog

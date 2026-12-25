@@ -85,3 +85,36 @@ test "ordinal rules cover english exceptions and default other" {
     "other", "other", "other",
   ])
 }
+
+///|
+test "expanded CLDR cardinal, ordinal, and gettext category tables" {
+  let sl = @spec.Locale::parse("sl")
+  assert_eq(
+    [1, 2, 3, 4, 5, 101, 102, 103].map(fn(n) {
+      @plural.cardinal(sl, n).as_str()
+    }),
+    ["one", "two", "few", "few", "other", "one", "two", "few"],
+  )
+  let ga = @spec.Locale::parse("ga")
+  assert_eq(
+    [1, 2, 3, 6, 7, 10, 11].map(fn(n) { @plural.cardinal(ga, n).as_str() }),
+    ["one", "two", "few", "few", "many", "many", "other"],
+  )
+  let lv = @spec.Locale::parse("lv")
+  assert_eq([0, 1, 11, 21, 2].map(fn(n) { @plural.cardinal(lv, n).as_str() }), [
+    "zero", "one", "zero", "one", "other",
+  ])
+  let sv = @spec.Locale::parse("sv")
+  assert_eq(
+    [1, 2, 3, 11, 12, 21, 22].map(fn(n) { @plural.ordinal(sv, n).as_str() }),
+    ["one", "one", "other", "other", "other", "one", "one"],
+  )
+  let it = @spec.Locale::parse("it")
+  assert_eq(
+    [1, 8, 11, 80, 800, 10].map(fn(n) { @plural.ordinal(it, n).as_str() }),
+    ["other", "many", "many", "many", "many", "other"],
+  )
+  assert_eq(@plural.plural_categories(sl).map(fn(c) { c.as_str() }), [
+    "one", "two", "few", "other",
+  ])
+}

@@ -121,13 +121,15 @@
   <div class="api-layout">
     <aside class="api-index" id="api-index" aria-label="API index">
       <div class="api-index-head">Route index</div>
-      <div class="api-group"><a href="#pkg-mooni18n">mooni18n<small>12 items</small></a><ul>
+      <div class="api-group"><a href="#pkg-mooni18n">mooni18n<small>14 items</small></a><ul>
         <li><a href="#api-mooni18n-cardinal">cardinal</a></li>
+        <li><a href="#api-mooni18n-format-ftl">format_ftl</a></li>
         <li><a href="#api-mooni18n-format-icu">format_icu</a></li>
         <li><a href="#api-mooni18n-negotiate-locale">negotiate_locale</a></li>
         <li><a href="#api-mooni18n-ordinal">ordinal</a></li>
         <li><a href="#api-mooni18n-parse-ftl">parse_ftl</a></li>
         <li><a href="#api-mooni18n-parse-po">parse_po</a></li>
+        <li><a href="#api-mooni18n-plural-categories">plural_categories</a></li>
         <li><a href="#pkg-mooni18n">type FormatterRegistry</a></li>
         <li><a href="#pkg-mooni18n">type Locale</a></li>
         <li><a href="#pkg-mooni18n">type MapCatalog</a></li>
@@ -144,11 +146,13 @@
         <li><a href="#api-spec-pluralcategory">PluralCategory</a></li>
         <li><a href="#api-spec-catalog">Catalog</a></li>
       </ul></div>
-      <div class="api-group"><a href="#pkg-plural">plural<small>2 items</small></a><ul>
+      <div class="api-group"><a href="#pkg-plural">plural<small>3 items</small></a><ul>
         <li><a href="#api-plural-cardinal">cardinal</a></li>
         <li><a href="#api-plural-ordinal">ordinal</a></li>
+        <li><a href="#api-plural-plural-categories">plural_categories</a></li>
       </ul></div>
-      <div class="api-group"><a href="#pkg-msg">msg<small>3 items</small></a><ul>
+      <div class="api-group"><a href="#pkg-msg">msg<small>4 items</small></a><ul>
+        <li><a href="#api-msg-format-ftl">format_ftl</a></li>
         <li><a href="#api-msg-format-icu">format_icu</a></li>
         <li><a href="#api-msg-parse-ftl">parse_ftl</a></li>
         <li><a href="#api-msg-parse-po">parse_po</a></li>
@@ -168,12 +172,17 @@
       <div class="api-entry" id="api-mooni18n-cardinal">
         <h3><span class="api-kind">fn</span>cardinal<a class="entry-anchor" href="#api-mooni18n-cardinal" aria-label="Permalink to cardinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> cardinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
-        <div class="api-doc"><p>CLDR cardinal plural category for integer <code>n</code>. Rules cover Arabic, Czech, Welsh, German, English, French, Polish, Russian, and the East Asian languages; unknown languages use the one/other rule.</p></div>
+        <div class="api-doc"><p>CLDR v46 cardinal plural category for integer <code>n</code>. Covers East/Southeast Asian, Germanic, Romance, Celtic, Baltic, Slavic, Semitic, and Indo-Aryan rule families; unknown languages default to the English <code>one</code>/<code>other</code> rule.</p></div>
+      </div>
+      <div class="api-entry" id="api-mooni18n-format-ftl">
+        <h3><span class="api-kind">fn</span>format_ftl<a class="entry-anchor" href="#api-mooni18n-format-ftl" aria-label="Permalink to format_ftl">#</a></h3>
+        <pre class="sig"><span class="kw">pub fn</span> format_ftl(@spec.Locale, &amp;@spec.Catalog, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
+        <div class="api-doc"><p>Format a Project Fluent message looked up from <code>catalog</code> by <code>key</code>, expanding <code>{ -term }</code> term references, <code>{ $var -&gt; [cat] ... *[other] ... }</code> select expressions, and <code>{ $var }</code> placeables.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-format-icu">
         <h3><span class="api-kind">fn</span>format_icu<a class="entry-anchor" href="#api-mooni18n-format-icu" aria-label="Permalink to format_icu">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> format_icu(@spec.Locale, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
-        <div class="api-doc"><p>Format an ICU MessageFormat-style pattern with <code>{var}</code> placeholders and a <code>{var, plural, ...}</code> block. Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own. When <code>count</code> is omitted, plural blocks are left as is.</p></div>
+        <div class="api-doc"><p>Format an ICU MessageFormat pattern with <code>{var}</code> placeholders and one or more <code>{var, plural, ...}</code>, <code>{var, selectordinal, ...}</code>, or <code>{var, select, ...}</code> blocks (including exact <code>=N</code> branches). Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural/ordinal branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-negotiate-locale">
         <h3><span class="api-kind">fn</span>negotiate_locale<a class="entry-anchor" href="#api-mooni18n-negotiate-locale" aria-label="Permalink to negotiate_locale">#</a></h3>
@@ -183,17 +192,22 @@
       <div class="api-entry" id="api-mooni18n-ordinal">
         <h3><span class="api-kind">fn</span>ordinal<a class="entry-anchor" href="#api-mooni18n-ordinal" aria-label="Permalink to ordinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> ordinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
-        <div class="api-doc"><p>CLDR ordinal plural category for integer <code>n</code>. Rules cover English and French; other languages return <code>other</code>.</p></div>
+        <div class="api-doc"><p>CLDR v46 ordinal plural category for integer <code>n</code>. Covers English, French, Swedish, Italian, Catalan, Ukrainian, Welsh, Irish, Malay, Romanian, Filipino, Armenian, and Vietnamese; other languages return <code>other</code>.</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-parse-ftl">
         <h3><span class="api-kind">fn</span>parse_ftl<a class="entry-anchor" href="#api-mooni18n-parse-ftl" aria-label="Permalink to parse_ftl">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_ftl(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
-        <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> <code>key = value</code> lines into a <code>MapCatalog</code> for <code>locale</code>. Comments and lines without <code>=</code> are skipped, and surrounding whitespace is trimmed from keys and values.</p></div>
+        <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> entries into a <code>MapCatalog</code> for <code>locale</code>. Supports messages (<code>id = value</code>), terms (<code>-term = value</code>), attributes (<code>.attr = value</code>, stored under <code>"id.attr"</code>), and indented multiline continuations (including <code>{ $var -&gt; ... }</code> selector blocks).</p></div>
       </div>
       <div class="api-entry" id="api-mooni18n-parse-po">
         <h3><span class="api-kind">fn</span>parse_po<a class="entry-anchor" href="#api-mooni18n-parse-po" aria-label="Permalink to parse_po">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_po(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
-        <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Comments and blank lines separate entries; <code>msgid</code> and <code>msgstr</code> may span several quoted continuation lines, and <code>\n</code> and <code>\"</code> escapes are decoded.</p></div>
+        <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Supports <code>msgctxt</code>, <code>msgid</code>, <code>msgid_plural</code>, <code>msgstr</code>, indexed plural <code>msgstr[N]</code> (mapped through <code>@plural.plural_categories(locale)</code>), multiline quoted continuations, and <code>\n</code>/<code>\t</code>/<code>\"</code> escapes. Context-qualified keys are stored as <code>"&lt;msgctxt&gt;\u{0004}&lt;msgid&gt;"</code>.</p></div>
+      </div>
+      <div class="api-entry" id="api-mooni18n-plural-categories">
+        <h3><span class="api-kind">fn</span>plural_categories<a class="entry-anchor" href="#api-mooni18n-plural-categories" aria-label="Permalink to plural_categories">#</a></h3>
+        <pre class="sig"><span class="kw">pub fn</span> plural_categories(@spec.Locale) <span class="kw">-&gt;</span> Array[@spec.PluralCategory]</pre>
+        <div class="api-doc"><p>Ordered CLDR cardinal categories used to map GNU gettext <code>msgstr[0..k]</code> plural forms for <code>locale</code>.</p></div>
       </div>
       <div class="api-entry">
         <h3><span class="api-kind">reexports</span>Re-exported items</h3>
@@ -328,31 +342,41 @@
       <div class="api-entry" id="api-plural-cardinal">
         <h3><span class="api-kind">fn</span>cardinal<a class="entry-anchor" href="#api-plural-cardinal" aria-label="Permalink to cardinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> cardinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
-        <div class="api-doc"><p>CLDR cardinal plural category for integer <code>n</code>. Rules cover Arabic, Czech, Welsh, German, English, French, Polish, Russian, and the East Asian languages; unknown languages use the one/other rule.</p></div>
+        <div class="api-doc"><p>CLDR v46 cardinal plural category for integer <code>n</code>. Covers East/Southeast Asian, Germanic, Romance, Celtic, Baltic, Slavic, Semitic, and Indo-Aryan rule families; unknown languages default to the English <code>one</code>/<code>other</code> rule.</p></div>
       </div>
       <div class="api-entry" id="api-plural-ordinal">
         <h3><span class="api-kind">fn</span>ordinal<a class="entry-anchor" href="#api-plural-ordinal" aria-label="Permalink to ordinal">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> ordinal(@spec.Locale, Int32) <span class="kw">-&gt;</span> @spec.PluralCategory</pre>
-        <div class="api-doc"><p>CLDR ordinal plural category for integer <code>n</code>. Rules cover English and French; other languages return <code>other</code>.</p></div>
+        <div class="api-doc"><p>CLDR v46 ordinal plural category for integer <code>n</code>. Covers English, French, Swedish, Italian, Catalan, Ukrainian, Welsh, Irish, Malay, Romanian, Filipino, Armenian, and Vietnamese; other languages return <code>other</code>.</p></div>
+      </div>
+      <div class="api-entry" id="api-plural-plural-categories">
+        <h3><span class="api-kind">fn</span>plural_categories<a class="entry-anchor" href="#api-plural-plural-categories" aria-label="Permalink to plural_categories">#</a></h3>
+        <pre class="sig"><span class="kw">pub fn</span> plural_categories(@spec.Locale) <span class="kw">-&gt;</span> Array[@spec.PluralCategory]</pre>
+        <div class="api-doc"><p>Ordered CLDR cardinal categories used to map GNU gettext <code>msgstr[0..k]</code> plural forms for <code>locale</code>.</p></div>
       </div>
     </section>
     <section class="api-pkg" id="pkg-msg">
       <div class="api-pkg-head"><span class="route-code">MSG</span><h2>msg</h2><code>moonbitstack/mooni18n/msg</code><a class="pkg-anchor" href="#pkg-msg" aria-label="Permalink to msg package">#</a></div>
       <p class="api-pkg-intro">Message formatting and catalog parsing: ICU-style plural branches and named arguments, GNU gettext <code>.po</code> entries, and Project Fluent <code>.ftl</code> lines.</p>
+      <div class="api-entry" id="api-msg-format-ftl">
+        <h3><span class="api-kind">fn</span>format_ftl<a class="entry-anchor" href="#api-msg-format-ftl" aria-label="Permalink to format_ftl">#</a></h3>
+        <pre class="sig"><span class="kw">pub fn</span> format_ftl(@spec.Locale, &amp;@spec.Catalog, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
+        <div class="api-doc"><p>Format a Project Fluent message looked up from <code>catalog</code> by <code>key</code>, expanding <code>{ -term }</code> term references, <code>{ $var -&gt; [cat] ... *[other] ... }</code> select expressions, and <code>{ $var }</code> placeables.</p></div>
+      </div>
       <div class="api-entry" id="api-msg-format-icu">
         <h3><span class="api-kind">fn</span>format_icu<a class="entry-anchor" href="#api-msg-format-icu" aria-label="Permalink to format_icu">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> format_icu(@spec.Locale, String, Map[String, String], count? : Int32) <span class="kw">-&gt;</span> String</pre>
-        <div class="api-doc"><p>Format an ICU MessageFormat-style pattern with <code>{var}</code> placeholders and a <code>{var, plural, ...}</code> block. Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own. When <code>count</code> is omitted, plural blocks are left as is.</p></div>
+        <div class="api-doc"><p>Format an ICU MessageFormat pattern with <code>{var}</code> placeholders and one or more <code>{var, plural, ...}</code>, <code>{var, selectordinal, ...}</code>, or <code>{var, select, ...}</code> blocks (including exact <code>=N</code> branches). Argument spellings <code>{name}</code>, <code>{ $name }</code>, <code>{ $"name" }</code>, and <code>{$name}</code> are all replaced; inside the chosen plural/ordinal branch <code>#</code> becomes the count, and <code>other</code> is used when the category has no branch of its own.</p></div>
       </div>
       <div class="api-entry" id="api-msg-parse-ftl">
         <h3><span class="api-kind">fn</span>parse_ftl<a class="entry-anchor" href="#api-msg-parse-ftl" aria-label="Permalink to parse_ftl">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_ftl(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
-        <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> <code>key = value</code> lines into a <code>MapCatalog</code> for <code>locale</code>. Comments and lines without <code>=</code> are skipped, and surrounding whitespace is trimmed from keys and values.</p></div>
+        <div class="api-doc"><p>Parse Project Fluent <code>.ftl</code> entries into a <code>MapCatalog</code> for <code>locale</code>. Supports messages (<code>id = value</code>), terms (<code>-term = value</code>), attributes (<code>.attr = value</code>, stored under <code>"id.attr"</code>), and indented multiline continuations (including <code>{ $var -&gt; ... }</code> selector blocks).</p></div>
       </div>
       <div class="api-entry" id="api-msg-parse-po">
         <h3><span class="api-kind">fn</span>parse_po<a class="entry-anchor" href="#api-msg-parse-po" aria-label="Permalink to parse_po">#</a></h3>
         <pre class="sig"><span class="kw">pub fn</span> parse_po(@spec.Locale, String) <span class="kw">-&gt;</span> @spec.MapCatalog</pre>
-        <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Comments and blank lines separate entries; <code>msgid</code> and <code>msgstr</code> may span several quoted continuation lines, and <code>\n</code> and <code>\"</code> escapes are decoded.</p></div>
+        <div class="api-doc"><p>Parse GNU gettext <code>.po</code> catalog text into a <code>MapCatalog</code> for <code>locale</code>. Supports <code>msgctxt</code>, <code>msgid</code>, <code>msgid_plural</code>, <code>msgstr</code>, indexed plural <code>msgstr[N]</code> (mapped through <code>@plural.plural_categories(locale)</code>), multiline quoted continuations, and <code>\n</code>/<code>\t</code>/<code>\"</code> escapes. Context-qualified keys are stored as <code>"&lt;msgctxt&gt;\u{0004}&lt;msgid&gt;"</code>.</p></div>
       </div>
     </section>
     <section class="api-pkg" id="pkg-laws">
