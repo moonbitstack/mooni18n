@@ -59,3 +59,54 @@ pub fn law_catalog_size_monotonic(
 } {
   prev + 1
 }
+
+///|
+/// CLDR parent fallback rank strictly decreases toward root `und` (rank 0) on
+/// every non-root step, guaranteeing finite cycle-free termination.
+pub fn law_parent_fallback_terminates(
+  rank : Int32,
+  jump_to_und : Bool,
+) -> Int32 where {
+  proof_require: 1 <= rank && rank <= 5,
+  proof_ensure: next => 0 <= next && next < rank,
+} {
+  if jump_to_und {
+    0
+  } else {
+    rank - 1
+  }
+}
+
+///|
+/// Validated `.mo` binary offset/length slice `[off, off + len)` stays
+/// strictly inside `[0, total]` with zero signed overflow or OOB access.
+pub fn law_mo_table_slice_in_bounds(
+  off : Int32,
+  len : Int32,
+  total : Int32,
+) -> Bool where {
+  proof_require: 0 <= total &&
+  0 <= off &&
+  0 <= len &&
+  off <= total &&
+  len <= total - off,
+  proof_ensure: ok => ok,
+} {
+  let stop = off + len
+  0 <= off && off <= stop && stop <= total
+}
+
+///|
+/// Extracted CLDR `PluralOperands` preserve non-negative integer magnitude `i`
+/// and satisfy `0 <= w <= v` for visible fraction digit counts.
+pub fn law_plural_operands_non_negative(
+  raw : Int32,
+  frac_v : Int32,
+  frac_w : Int32,
+) -> Bool where {
+  proof_require: raw > -2147483648 && 0 <= frac_w && frac_w <= frac_v,
+  proof_ensure: ok => ok,
+} {
+  let abs_i = if raw < 0 { -raw } else { raw }
+  abs_i >= 0 && 0 <= frac_w && frac_w <= frac_v
+}

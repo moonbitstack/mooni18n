@@ -11,4 +11,8 @@ test "laws hold at boundary inputs" {
   assert_eq(@laws.law_fallback_index_valid(4), 0)
   assert_eq(@laws.law_catalog_size_monotonic(0), 1)
   assert_eq(@laws.law_catalog_size_monotonic(7), 8)
+  assert_eq(@laws.law_parent_fallback_terminates(3, false), 2)
+  assert_eq(@laws.law_parent_fallback_terminates(2, true), 0)
+  assert_eq(@laws.law_mo_table_slice_in_bounds(28, 16, 100), true)
+  assert_eq(@laws.law_plural_operands_non_negative(-42, 2, 1), true)
 }

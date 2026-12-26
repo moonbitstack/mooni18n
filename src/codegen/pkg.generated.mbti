@@ -1,0 +1,34 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/mooni18n/codegen"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}
+
+// Values
+pub fn compile_source(String, filename? : String) -> String raise
+
+pub fn validate_alignment(String, ArrayView[MsgEntry]) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct MsgEntry {
+  locale : String
+  key : String
+  pattern : String
+  format : String
+  params : Array[(String, String)]
+}
+
+pub(all) struct MsgGenerator {
+}
+pub fn MsgGenerator::new() -> Self
+pub impl @gen.Generator for MsgGenerator
+
+// Type aliases
+
+// Traits

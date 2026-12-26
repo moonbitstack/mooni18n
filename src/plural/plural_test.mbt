@@ -118,3 +118,77 @@ test "expanded CLDR cardinal, ordinal, and gettext category tables" {
     "one", "two", "few", "other",
   ])
 }
+
+///|
+test "cldr 7-operand decimal precision and compact exponents" {
+  let en = @spec.Locale::parse("en")
+  let fr = @spec.Locale::parse("fr")
+  let ru = @spec.Locale::parse("ru")
+  let cs = @spec.Locale::parse("cs")
+  let op1 = @plural.PluralOperands::parse("1")
+  assert_eq(op1.i, 1L)
+  assert_eq(op1.v, 0)
+  assert_eq(@plural.cardinal_operands(en, op1), @spec.PluralCategory::One)
+  let op1_0 = @plural.PluralOperands::parse("1.0")
+  assert_eq(op1_0.i, 1L)
+  assert_eq(op1_0.v, 1)
+  assert_eq(op1_0.w, 0)
+  assert_eq(op1_0.f, 0L)
+  assert_eq(op1_0.t, 0L)
+  assert_eq(@plural.cardinal_operands(en, op1_0), @spec.PluralCategory::Other)
+  assert_eq(@plural.cardinal_decimal(en, "1"), @spec.PluralCategory::One)
+  assert_eq(@plural.cardinal_decimal(en, "1.0"), @spec.PluralCategory::Other)
+  // Visible fraction digits f and t
+  let op_dec = @plural.PluralOperands::parse("-2.50")
+  assert_eq(op_dec.i, 2L)
+  assert_eq(op_dec.v, 2)
+  assert_eq(op_dec.w, 1)
+  assert_eq(op_dec.f, 50L)
+  assert_eq(op_dec.t, 5L)
+  assert_eq(@plural.cardinal_operands(ru, op_dec), @spec.PluralCategory::Other)
+  assert_eq(@plural.cardinal_operands(cs, op_dec), @spec.PluralCategory::Many)
+  // French compact exponent 1e6 -> Many
+  let op_m = @plural.PluralOperands::parse("1e6")
+  assert_eq(op_m.e, 6)
+  assert_eq(op_m.c(), 6)
+  assert_eq(op_m.i, 1000000L)
+  assert_eq(@plural.cardinal_operands(fr, op_m), @spec.PluralCategory::Many)
+  assert_eq(@plural.cardinal_decimal(fr, "1000000"), @spec.PluralCategory::Many)
+  // Malformed decimal rejected
+  let bad = try {
+    let _ = @plural.PluralOperands::parse("1.2.3")
+    false
+  } catch {
+    _ => true
+  }
+  assert_eq(bad, true)
+}
+
+///|
+test "cldr plural_range parity vs ECMA-402 Intl.PluralRules.selectRange" {
+  let en = @spec.Locale::parse("en")
+  let fr = @spec.Locale::parse("fr")
+  let ru = @spec.Locale::parse("ru")
+  let ar = @spec.Locale::parse("ar")
+  let sl = @spec.Locale::parse("sl")
+  let zh = @spec.Locale::parse("zh")
+  assert_eq(@plural.plural_range(en, One, Other), @spec.PluralCategory::Other)
+  assert_eq(@plural.plural_range(en, One, One), @spec.PluralCategory::Other)
+  assert_eq(@plural.plural_range(fr, One, One), @spec.PluralCategory::One)
+  assert_eq(@plural.plural_range(fr, One, Other), @spec.PluralCategory::Other)
+  assert_eq(@plural.plural_range(ru, One, Few), @spec.PluralCategory::Few)
+  assert_eq(@plural.plural_range(ru, Few, Many), @spec.PluralCategory::Many)
+  assert_eq(@plural.plural_range(ar, Zero, One), @spec.PluralCategory::Zero)
+  assert_eq(@plural.plural_range(ar, Zero, Two), @spec.PluralCategory::Zero)
+  assert_eq(@plural.plural_range(ar, One, Two), @spec.PluralCategory::Other)
+  assert_eq(@plural.plural_range(sl, One, One), @spec.PluralCategory::Few)
+  assert_eq(@plural.plural_range(zh, Other, Other), @spec.PluralCategory::Other)
+  assert_eq(
+    @plural.plural_range_operands(
+      en,
+      @plural.PluralOperands::from_int(1),
+      @plural.PluralOperands::from_int(2),
+    ),
+    @spec.PluralCategory::Other,
+  )
+}

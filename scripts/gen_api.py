@@ -17,31 +17,43 @@ PACKAGES = [
         "mooni18n",
         "src",
         "ROOT",
-        "Zero-I/O internationalisation for MoonBit. Re-exports the `spec`, `plural` and `msg` surface, so most programs import only `moonbitstack/mooni18n`.",
+        "Zero-I/O internationalisation for MoonBit. Re-exports the `spec`, `plural` and `msg` surface, so most programs import only `moonbitstack/mooni18n`.\n\nAlso re-exports `fmt` and provides `@moonknob` `I18nConfig`, `pseudo_localize`, and `translate`.",
     ),
     (
         "spec",
         "src/spec",
         "SPEC",
-        "Core types: `Locale` for BCP 47 tags, `PluralCategory` for the six CLDR categories, the open `Catalog` contract, the in-memory `MapCatalog`, and the `FormatterRegistry`.",
+        "Core types: `Locale` for BCP 47 tags, `PluralCategory` for the six CLDR categories, the open `Catalog` contract, the in-memory `MapCatalog`, and the `FormatterRegistry`.\n\nAlso includes `MsgValue`, `MsgPart`, `Formatter`, `Formattable`, `CatalogChain`, `Bundle`, and RFC 4647 `negotiate_with`.",
     ),
     (
         "plural",
         "src/plural",
         "PLURAL",
-        "Integer plural classification. `cardinal` covers Arabic, Czech, Welsh, German, English, French, Polish, Russian and the East Asian languages; `ordinal` covers English and French.",
+        "Integer plural classification. `cardinal` covers Arabic, Czech, Welsh, German, English, French, Polish, Russian and the East Asian languages; `ordinal` covers English and French.\n\nAlso provides full 7-operand `PluralOperands` and CLDR `plural_range`.",
+    ),
+    (
+        "fmt",
+        "src/fmt",
+        "FMT",
+        "CLDR locale-aware formatters: `NumberFormat` (Western and Indian grouping, numbering systems, percent, compact, ISO 4217 currency and accounting), `ListFormat`, `DisplayNames`, `RelativeTimeFormat`, and `UnitFormat`.",
     ),
     (
         "msg",
         "src/msg",
         "MSG",
-        "Message formatting and catalog parsing: ICU-style plural branches and named arguments, GNU gettext `.po` entries, and Project Fluent `.ftl` lines.",
+        "Message formatting and catalog parsing: ICU-style plural branches and named arguments, GNU gettext `.po` entries, and Project Fluent `.ftl` lines.\n\nAlso includes pre-compiled `CompiledMessage`, Unicode LDML 45+ MessageFormat 2.0, `Plural-Forms` evaluation, and zero-copy binary `.mo` catalogs.",
+    ),
+    (
+        "codegen",
+        "src/codegen",
+        "CODEGEN",
+        "Compile-time `#i18n.msg` cross-locale key, placeholder, and plural alignment validator and typed `.g.mbt` generator built on pure 4-target `moonast` packages.",
     ),
     (
         "laws",
         "src/laws",
         "PROVE",
-        "Small functions with `where` clauses checked by `moon prove`: modulo bounds, clamped quality weights, fallback indexes and monotonic catalog growth.",
+        "Small functions with `where` clauses checked by `moon prove`: modulo bounds, clamped quality weights, fallback indexes and monotonic catalog growth.\n\nAlso proves CLDR parent fallback termination, `.mo` slice bounds, and non-negative plural operands.",
     ),
 ]
 
@@ -55,15 +67,63 @@ VARIANT_NOTES = {
     "Refused.InvalidLocale": "the tag is empty or malformed",
     "Refused.ParseError": "a parser refused its input",
     "Refused.MissingKey": "a catalog lookup found no message",
+    "MissingPolicy.Fallback": "try the root `und` locale before falling back to the key",
+    "MissingPolicy.ReturnKey": "return the raw lookup key unchanged",
+    "MissingPolicy.Pseudo": "return pseudo-localised text highlighting untranslated strings",
+    "MissingPolicy.Raise": "raise `Refused::MissingKey`",
+    "PseudoMode.Accented": "diacritic Latin substitution with ~35% length padding",
+    "PseudoMode.BiDi": "RTL override wrapping for bidirectional layout checks",
+    "NegotiateStrategy.Lookup": "RFC 4647 §3.4 single best match via CLDR parent chains",
+    "NegotiateStrategy.BasicFiltering": "RFC 4647 §3.3.1 prefix filtering",
+    "NegotiateStrategy.ExtendedFiltering": "RFC 4647 §3.3.2 wildcard subtag filtering",
+    "MsgPart.Text": "literal unisolated text segment",
+    "MsgPart.Isolated": "interpolated value eligible for UAX #9 FSI…PDI isolation",
+    "MsgPart.MarkupOpen": "opening rich-UI markup event",
+    "MsgPart.MarkupClose": "closing rich-UI markup event",
+    "MsgValue.Str": "plain string value",
+    "MsgValue.Int": "64-bit signed integer value",
+    "MsgValue.Float": "IEEE-754 double value",
+    "MsgValue.Decimal": "exact decimal string preserving trailing zeros",
+    "MsgValue.Bool": "boolean value",
+    "MsgValue.EpochNs": "UTC epoch timestamp in nanoseconds",
+    "MsgValue.List": "ordered list of typed message values",
+    "MsgValue.Custom": "user-defined `Formattable` value",
+    "NumberStyle.Decimal": "standard decimal formatting",
+    "NumberStyle.Percent": "percentage multiplied by 100 with localised `%`",
+    "NumberStyle.Currency": "ISO 4217 currency code with locale minor digits and symbol",
+    "Notation.Standard": "full expanded digits",
+    "Notation.CompactShort": "short compact scale (`1.2M`, `1.2万`)",
+    "Notation.CompactLong": "long compact scale (`1.2 million`)",
+    "CurrencySign.Standard": "leading minus sign for negatives",
+    "CurrencySign.Accounting": "accounting parentheses for negatives where used by the locale",
+    "CurrencyDisplay.Symbol": "standard localised currency symbol",
+    "CurrencyDisplay.NarrowSymbol": "narrowest currency symbol",
+    "CurrencyDisplay.Code": "three-letter ISO 4217 currency code",
+    "ListType.And": "conjunction list (`A, B, and C`)",
+    "ListType.Or": "disjunction list (`A, B, or C`)",
+    "ListType.Unit": "unit list (`A, B, C`)",
+    "ListStyle.Long": "full wording",
+    "ListStyle.Short": "abbreviated wording",
+    "ListStyle.Narrow": "most compact wording",
+    "DisplayNameKind.Language": "BCP 47 language code",
+    "DisplayNameKind.Region": "ISO 3166 / UN M.49 region code",
+    "DisplayNameKind.Script": "ISO 15924 script code",
+    "DisplayNameKind.Currency": "ISO 4217 currency code",
+    "NumericMode.Always": "always render a numeric offset (`1 day ago`, `1天前`)",
+    "NumericMode.Auto": "use natural words when available (`yesterday`, `昨天`)",
 }
 
 TRAIT_METHOD_DOCS = {
     "Catalog.lookup": "Return the plain message stored under `key` for `locale`, or `None` when no entry matches.",
     "Catalog.lookup_plural": "Return the plural message stored under `key` for `locale` and one `PluralCategory`, or `None`.",
+    "Catalog.lookup_context": "Return the context-qualified message stored under `ctx` and `key` for `locale`, defaulting to `lookup(locale, \"<ctx>\\u{0004}<key>\")`.",
+    "Catalog.lookup_attr": "Return the Fluent attribute message stored under `key` and `attr` for `locale`, defaulting to `lookup(locale, \"<key>.<attr>\")`.",
+    "Formattable.format_value": "Format this custom domain value as a localised string for `locale`.",
+    "Formatter.format": "Format a typed `MsgValue` for `locale` with string key-value options.",
 }
 
 DECL = re.compile(
-    r"^\s*pub(?:\((?:all|open)\))?\s+(?:fn\s+([A-Za-z_]\w*::[A-Za-z_]\w*|[A-Za-z_]\w*)(?:\[[^\]]*\])?\s*\(|(struct|enum|suberror|trait)\s+([A-Za-z_]\w*))"
+    r"^\s*(?:pub(?:\((?:all|open)\))?\s+)?(?:fn\s+([A-Za-z_]\w*::[A-Za-z_]\w*|[A-Za-z_]\w*)(?:\[[^\]]*\])?\s*\(|let\s+([A-Za-z_]\w*)\s*:|(struct|enum|suberror|trait)\s+([A-Za-z_]\w*))"
 )
 
 
@@ -100,9 +160,12 @@ def parse_docs(folder):
                 continue
             if stripped.startswith("#"):
                 continue
+            if stripped.startswith("priv "):
+                pending = []
+                continue
             match = DECL.match(line)
             if match:
-                name = match.group(1) or match.group(3)
+                name = match.group(1) or match.group(2) or match.group(4)
                 if pending:
                     docs[name] = "\n".join(pending).strip()
                 pending = []
@@ -125,6 +188,8 @@ def parse_mbti(folder):
         line = raw.rstrip()
         s = line.strip()
         if not s or s.startswith("//"):
+            continue
+        if s.startswith("#alias(") or s.startswith("#callsite("):
             continue
         m = re.match(r"#derive\((.*)\)$", s)
         if m:
@@ -152,6 +217,21 @@ def parse_mbti(folder):
                     kind = km.group(1)
                     name = km.group(2)
                 reexports.append({"kind": kind, "name": name, "source": source})
+            continue
+        m = re.match(r"type\s+(\w+)$", s)
+        if m:
+            types.append(
+                {
+                    "kind": "type",
+                    "name": m.group(1),
+                    "members": [],
+                    "sig_lines": [line],
+                    "derives": derives,
+                    "methods": [],
+                    "impls": [],
+                }
+            )
+            derives = []
             continue
         m = re.match(r"pub(?:\((all|open)\))?\s+(struct|enum|suberror|trait)\s+(\w+)\s*\{?$", s)
         if m:
@@ -196,7 +276,11 @@ def parse_mbti(folder):
         if m:
             values.append({"kind": "fn", "name": m.group(1), "sig": s})
             continue
-        m = re.match(r"pub impl (\w+) for (\w+)", s)
+        m = re.match(r"pub let (\w+)\s*:", s)
+        if m:
+            values.append({"kind": "let", "name": m.group(1), "sig": s})
+            continue
+        m = re.match(r"pub impl (?:@\w+\.)?(\w+) for (\w+)", s)
         if m:
             impls.setdefault(m.group(2), []).append(m.group(1))
             continue
@@ -225,7 +309,7 @@ def signature(lines):
     text = "\n".join(lines)
     escaped = html.escape(text, quote=False)
     escaped = re.sub(
-        r"^(pub(?:\((?:all|open)\))?\s+(?:fn|struct|enum|suberror|trait|using))",
+        r"^(pub(?:\((?:all|open)\))?\s+(?:fn|let|struct|enum|suberror|trait|using)|type(?=\s))",
         r'<span class="kw">\1</span>',
         escaped,
     )
@@ -257,7 +341,7 @@ def render(check=False):
         full = "moonbitstack/mooni18n" if pkg == "mooni18n" else f"moonbitstack/mooni18n/{pkg}"
         top_items = []
         for value in values:
-            if value["kind"] == "fn":
+            if value["kind"] in ("fn", "let"):
                 top_items.append((value["name"], value["name"]))
         for t in types:
             top_items.append((t["name"], t["name"]))
@@ -277,18 +361,19 @@ def render(check=False):
         body.append(
             f'      <div class="api-pkg-head"><span class="route-code">{code}</span><h2>{pkg}</h2><code>{full}</code><a class="pkg-anchor" href="#pkg-{pkg}" aria-label="Permalink to {pkg} package">#</a></div>'
         )
-        body.append(f'      <p class="api-pkg-intro">{inline_code(intro)}</p>')
+        for para in intro.split("\n\n"):
+            body.append(f'      <p class="api-pkg-intro">{inline_code(para)}</p>')
 
         rendered = set()
         for value in values:
-            if value["kind"] != "fn":
+            if value["kind"] not in ("fn", "let"):
                 continue
             doc = docs.get(value["name"]) or global_docs.get(value["name"], "")
             if not doc:
                 raise SystemExit(f"{pkg}: no docs for value {value['name']}")
             body.append(f'      <div class="api-entry" id="{anchor(pkg, value["name"])}">')
             body.append(
-                f'        <h3><span class="api-kind">fn</span>{html.escape(value["name"])}<a class="entry-anchor" href="#{anchor(pkg, value["name"])}" aria-label="Permalink to {html.escape(value["name"])}">#</a></h3>'
+                f'        <h3><span class="api-kind">{value["kind"]}</span>{html.escape(value["name"])}<a class="entry-anchor" href="#{anchor(pkg, value["name"])}" aria-label="Permalink to {html.escape(value["name"])}">#</a></h3>'
             )
             body.append(f'        <pre class="sig">{signature([value["sig"]])}</pre>')
             body.append(f'        <div class="api-doc">{prose(doc)}</div>')
@@ -377,10 +462,10 @@ def render(check=False):
         for line in mbti_text.splitlines():
             s = line.strip()
             m = re.match(
-                r"pub(?:\((?:all|open)\))?\s+(?:fn|let|struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
+                r"(?:pub(?:\((?:all|open)\))?\s+)?(?:fn|let|struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
                 s,
             )
-            if m:
+            if m and not s.startswith("typealias"):
                 declared.add(m.group(1))
             m = re.match(r"pub using @\w+\s*\{(.*)\}", s)
             if m:

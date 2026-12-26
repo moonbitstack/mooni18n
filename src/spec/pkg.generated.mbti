@@ -3,10 +3,13 @@ package "moonbitstack/mooni18n/spec"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn negotiate_locale(String, ArrayView[Locale], Locale) -> Locale
+
+pub fn negotiate_with(String, ArrayView[Locale], Locale, strategy? : NegotiateStrategy) -> Array[Locale]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -18,33 +21,114 @@ pub(all) suberror Refused {
 pub impl Show for Refused
 
 // Types and methods
+pub struct Bundle {
+  default_domain : String
+  domains : Map[String, &Catalog]
+}
+#alias("_[_]")
+pub fn Bundle::at(Self, (String, Locale, String)) -> String?
+pub fn Bundle::domain(Self, String) -> &Catalog?
+pub fn Bundle::lookup_domain(Self, String, Locale, String) -> String?
+pub fn Bundle::lookup_domain_plural(Self, String, Locale, String, PluralCategory) -> String?
+pub fn Bundle::new(default_domain? : String) -> Self
+pub fn Bundle::register_domain(Self, String, &Catalog) -> Unit
+pub impl Catalog for Bundle
+
+pub struct CatalogChain {
+  layers : Array[&Catalog]
+  fallbacks : Array[Locale]
+}
+#alias("_[_]")
+pub fn CatalogChain::at(Self, (Locale, String)) -> String?
+pub fn CatalogChain::from_layers(Array[&Catalog], fallbacks? : Array[Locale]) -> Self
+pub fn CatalogChain::len(Self) -> Int32
+pub fn CatalogChain::new() -> Self
+pub fn CatalogChain::push_fallback(Self, Locale) -> Unit
+pub fn CatalogChain::push_layer(Self, &Catalog) -> Unit
+pub impl Catalog for CatalogChain
+
 pub struct FormatterRegistry {
   formatters : Map[String, (String) -> String]
+  typed : Map[String, &Formatter]
 }
 pub fn FormatterRegistry::apply(Self, String, String) -> String?
+pub fn FormatterRegistry::format_value(Self, String, Locale, MsgValue, Map[String, String]) -> String?
 pub fn FormatterRegistry::new() -> Self
 pub fn FormatterRegistry::register(Self, String, (String) -> String) -> Unit
+pub fn FormatterRegistry::register_typed(Self, String, &Formatter) -> Unit
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Locale {
   language : String
   script : String?
   region : String?
   variants : Array[String]
+  unicode_ext : Array[(String, String)]
+  transform_ext : String?
+  private_use : Array[String]
 }
+pub fn Locale::calendar(Self) -> String?
+pub fn Locale::canonicalize(Self) -> Self
+pub fn Locale::collation(Self) -> String?
+pub fn Locale::fallback_chain(Self) -> Array[Self]
+pub fn Locale::hour_cycle(Self) -> String?
+pub fn Locale::maximize(Self) -> Self
+pub fn Locale::minimize(Self) -> Self
+pub fn Locale::numbering_system(Self) -> String?
+pub fn Locale::parent(Self) -> Self?
 pub fn Locale::parse(String) -> Self raise Refused
+pub fn Locale::private_subtags(Self) -> ArrayView[String]
 pub fn Locale::to_tag(Self) -> String
+pub fn Locale::transform(Self) -> String?
+pub fn Locale::und() -> Self
+pub fn Locale::unicode_ext_get(Self, String) -> String?
+pub impl Show for Locale
 
 pub struct MapCatalog {
   entries : Map[String, String]
   plurals : Map[String, String]
 }
+#alias("_[_]")
+pub fn MapCatalog::at(Self, (Locale, String)) -> String?
 pub fn MapCatalog::insert(Self, Locale, String, String) -> Unit
+pub fn MapCatalog::insert_attr(Self, Locale, String, String, String) -> Unit
+pub fn MapCatalog::insert_context(Self, Locale, String, String, String) -> Unit
 pub fn MapCatalog::insert_plural(Self, Locale, String, PluralCategory, String) -> Unit
 pub fn MapCatalog::new() -> Self
 pub impl Catalog for MapCatalog
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum MsgPart {
+  Text(String)
+  Isolated(String)
+  MarkupOpen(name~ : String, options~ : Array[(String, String)])
+  MarkupClose(name~ : String)
+}
+pub fn MsgPart::render_plain(ArrayView[Self], bidi_isolate? : Bool) -> String
+
+pub(all) enum MsgValue {
+  Str(String)
+  Int(Int64)
+  Float(Double)
+  Decimal(String)
+  Bool(Bool)
+  EpochNs(Int64)
+  List(Array[MsgValue])
+  Custom(&Formattable)
+}
+pub fn MsgValue::as_decimal_str(Self) -> String?
+pub fn MsgValue::as_int32(Self) -> Int32?
+pub fn MsgValue::to_plain_string(Self, Locale) -> String
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum NegotiateStrategy {
+  Lookup
+  BasicFiltering
+  ExtendedFiltering
+}
+pub impl Show for NegotiateStrategy
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum PluralCategory {
   Zero
   One
@@ -54,6 +138,7 @@ pub(all) enum PluralCategory {
   Other
 }
 pub fn PluralCategory::as_str(Self) -> String
+pub impl Show for PluralCategory
 
 // Type aliases
 
@@ -61,4 +146,14 @@ pub fn PluralCategory::as_str(Self) -> String
 pub(open) trait Catalog {
   fn lookup(Self, Locale, String) -> String?
   fn lookup_plural(Self, Locale, String, PluralCategory) -> String?
+  fn lookup_context(Self, Locale, String, String) -> String? = _
+  fn lookup_attr(Self, Locale, String, String) -> String? = _
+}
+
+pub(open) trait Formattable {
+  fn format_value(Self, Locale) -> String
+}
+
+pub(open) trait Formatter {
+  fn format(Self, Locale, MsgValue, Map[String, String]) -> String
 }

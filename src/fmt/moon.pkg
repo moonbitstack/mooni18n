@@ -1,0 +1,6 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooni18n/plural",
+  "moonbitstack/mooni18n/spec",
+  "moonbitstack/moonucd",
+}

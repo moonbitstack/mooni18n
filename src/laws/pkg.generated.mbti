@@ -6,9 +6,15 @@ pub fn law_catalog_size_monotonic(Int32) -> Int32
 
 pub fn law_fallback_index_valid(Int32) -> Int32
 
+pub fn law_mo_table_slice_in_bounds(Int32, Int32, Int32) -> Bool
+
 pub fn law_ordinal_mod_bounds(Int32) -> Bool
 
+pub fn law_parent_fallback_terminates(Int32, Bool) -> Int32
+
 pub fn law_plural_category_index(Int32) -> Int32
+
+pub fn law_plural_operands_non_negative(Int32, Int32, Int32) -> Bool
 
 pub fn law_quality_clamped(Int32) -> Int32
 

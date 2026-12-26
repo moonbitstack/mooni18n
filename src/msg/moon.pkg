@@ -1,4 +1,7 @@
 import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/mooni18n/fmt",
   "moonbitstack/mooni18n/plural",
   "moonbitstack/mooni18n/spec",
+  "moonbitstack/moonucd",
 }

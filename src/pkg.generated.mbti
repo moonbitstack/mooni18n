@@ -2,41 +2,177 @@
 package "moonbitstack/mooni18n"
 
 import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/mooni18n/fmt",
+  "moonbitstack/mooni18n/msg",
+  "moonbitstack/mooni18n/plural",
   "moonbitstack/mooni18n/spec",
+  "moonbitstack/moonknob",
 }
 
 // Values
+pub fn bidi_isolate_str(StringView) -> String
+
 pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
+
+pub fn cardinal_decimal(@spec.Locale, StringView) -> @spec.PluralCategory raise @spec.Refused
+
+pub fn cardinal_operands(@spec.Locale, @plural.PluralOperands) -> @spec.PluralCategory
+
+pub fn default_registry() -> @spec.FormatterRegistry
+
+pub fn dgettext(@spec.Bundle, String, @spec.Locale, String) -> String
+
+pub fn encode_mo(Array[(String, String)], little_endian? : Bool) -> Bytes
 
 pub fn format_ftl(@spec.Locale, &@spec.Catalog, String, Map[String, String], count? : Int32) -> String
 
+pub fn format_ftl_attr(@spec.Locale, &@spec.Catalog, String, String, Map[String, @spec.MsgValue], bidi_isolate? : Bool, max_depth? : Int32, registry? : @spec.FormatterRegistry) -> String?
+
+pub fn format_ftl_values(@spec.Locale, &@spec.Catalog, String, Map[String, @spec.MsgValue], bidi_isolate? : Bool, max_depth? : Int32, registry? : @spec.FormatterRegistry) -> String
+
 pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32) -> String
+
+pub fn format_icu_parts(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry) -> Array[@spec.MsgPart] raise @spec.Refused
+
+pub fn format_icu_values(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool) -> String raise @spec.Refused
+
+pub fn format_mf2(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool) -> String raise @spec.Refused
+
+pub fn format_mf2_parts(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry) -> Array[@spec.MsgPart] raise @spec.Refused
+
+pub let i18n_config : I18nConfig
+
+pub fn locale_is_rtl(@spec.Locale) -> Bool
 
 pub fn negotiate_locale(String, ArrayView[@spec.Locale], @spec.Locale) -> @spec.Locale
 
+pub fn negotiate_with(String, ArrayView[@spec.Locale], @spec.Locale, strategy? : @spec.NegotiateStrategy) -> Array[@spec.Locale]
+
+pub fn npgettext(&@spec.Catalog, @spec.Locale, String, String, String, Int32) -> String
+
 pub fn ordinal(@spec.Locale, Int32) -> @spec.PluralCategory
+
+pub fn ordinal_operands(@spec.Locale, @plural.PluralOperands) -> @spec.PluralCategory
 
 pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog
 
+pub fn parse_mf2(StringView) -> @msg.Mf2Message raise @spec.Refused
+
+pub fn parse_plural_forms_header(StringView) -> (Int32, @msg.PoPluralExpr) raise @spec.Refused
+
 pub fn parse_po(@spec.Locale, String) -> @spec.MapCatalog
 
+pub fn pgettext(&@spec.Catalog, @spec.Locale, String, String) -> String
+
 pub fn plural_categories(@spec.Locale) -> Array[@spec.PluralCategory]
+
+pub fn plural_range(@spec.Locale, @spec.PluralCategory, @spec.PluralCategory) -> @spec.PluralCategory
+
+pub fn plural_range_operands(@spec.Locale, @plural.PluralOperands, @plural.PluralOperands) -> @spec.PluralCategory
+
+pub fn pseudo_localize(StringView, mode? : PseudoMode) -> String
+
+#callsite(autofill(loc))
+pub fn resolve_i18n_config(config? : I18nConfig, missing? : MissingPolicy, bidi_isolate? : Bool, max_depth? : Int32, pseudo_mode? : PseudoMode, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[I18nConfig], loc~ : SourceLoc) -> I18nConfig
+
+pub fn translate(&@spec.Catalog, @spec.Locale, String, args? : Map[String, @spec.MsgValue], config? : I18nConfig, registry? : @spec.FormatterRegistry) -> String raise @spec.Refused
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct I18nConfig {
+  missing : MissingPolicy
+  bidi_isolate : Bool
+  max_depth : Int32
+  pseudo_mode : PseudoMode
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum MissingPolicy {
+  Fallback
+  ReturnKey
+  Pseudo
+  Raise
+}
+pub impl Show for MissingPolicy
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum PseudoMode {
+  Accented
+  BiDi
+}
+pub impl Show for PseudoMode
 
 // Type aliases
+pub using @spec {type Bundle}
+
+pub using @spec {type CatalogChain}
+
+pub using @msg {type CompiledMessage}
+
+pub using @fmt {type CurrencyDisplay}
+
+pub using @fmt {type CurrencySign}
+
+pub using @fmt {type DisplayNameKind}
+
+pub using @fmt {type DisplayNames}
+
 pub using @spec {type FormatterRegistry}
+
+pub using @fmt {type ListFormat}
+
+pub using @fmt {type ListStyle}
+
+pub using @fmt {type ListType}
 
 pub using @spec {type Locale}
 
 pub using @spec {type MapCatalog}
 
+pub using @fmt {type MeasureUnit}
+
+pub using @msg {type Mf2Message}
+
+pub using @msg {type MoCatalog}
+
+pub using @spec {type MsgPart}
+
+pub using @spec {type MsgValue}
+
+pub using @spec {type NegotiateStrategy}
+
+pub using @fmt {type Notation}
+
+pub using @fmt {type NumberFormat}
+
+pub using @fmt {type NumberStyle}
+
+pub using @fmt {type NumericMode}
+
 pub using @spec {type PluralCategory}
+
+pub using @plural {type PluralOperands}
+
+pub using @msg {type PoCatalog}
+
+pub using @msg {type PoPluralExpr}
 
 pub using @spec {type Refused}
 
+pub using @fmt {type RelativeTimeFormat}
+
+pub using @fmt {type RelativeUnit}
+
+pub using @fmt {type UnitFormat}
+
 pub using @spec {trait Catalog}
+
+pub using @spec {trait Formattable}
+
+pub using @spec {trait Formatter}
 
 // Traits

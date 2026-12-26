@@ -2,19 +2,46 @@
 package "moonbitstack/mooni18n/plural"
 
 import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/mooni18n/spec",
 }
 
 // Values
 pub fn cardinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
+pub fn cardinal_decimal(@spec.Locale, StringView) -> @spec.PluralCategory raise @spec.Refused
+
+pub fn cardinal_operands(@spec.Locale, PluralOperands) -> @spec.PluralCategory
+
 pub fn ordinal(@spec.Locale, Int32) -> @spec.PluralCategory
 
+pub fn ordinal_operands(@spec.Locale, PluralOperands) -> @spec.PluralCategory
+
 pub fn plural_categories(@spec.Locale) -> Array[@spec.PluralCategory]
+
+pub fn plural_range(@spec.Locale, @spec.PluralCategory, @spec.PluralCategory) -> @spec.PluralCategory
+
+pub fn plural_range_operands(@spec.Locale, PluralOperands, PluralOperands) -> @spec.PluralCategory
 
 // Errors
 
 // Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct PluralOperands {
+  n : Double
+  i : Int64
+  v : Int32
+  w : Int32
+  f : Int64
+  t : Int64
+  e : Int32
+}
+pub fn PluralOperands::c(Self) -> Int32
+pub fn PluralOperands::from_double(Double) -> Self
+pub fn PluralOperands::from_int(Int32) -> Self
+pub fn PluralOperands::from_int64(Int64) -> Self
+pub fn PluralOperands::parse(StringView) -> Self raise @spec.Refused
 
 // Type aliases
 

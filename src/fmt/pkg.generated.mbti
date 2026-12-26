@@ -1,0 +1,158 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/mooni18n/fmt"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/mooni18n/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum CurrencyDisplay {
+  Symbol
+  NarrowSymbol
+  Code
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum CurrencySign {
+  Standard
+  Accounting
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum DisplayNameKind {
+  Language
+  Region
+  Script
+  Currency
+}
+
+#derive(Eq, @debug.Debug)
+pub struct DisplayNames {
+  locale : @spec.Locale
+  kind : DisplayNameKind
+}
+pub fn DisplayNames::new(@spec.Locale, DisplayNameKind) -> Self
+pub fn DisplayNames::of(Self, StringView) -> String?
+pub impl @spec.Formatter for DisplayNames
+
+#derive(Eq, @debug.Debug)
+pub struct ListFormat {
+  locale : @spec.Locale
+  kind : ListType
+  style : ListStyle
+}
+pub fn ListFormat::format_items(Self, ArrayView[String]) -> String
+pub fn ListFormat::new(@spec.Locale, kind? : ListType, style? : ListStyle) -> Self
+pub impl @spec.Formatter for ListFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum ListStyle {
+  Long
+  Short
+  Narrow
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum ListType {
+  And
+  Or
+  Unit
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum MeasureUnit {
+  Meter
+  Kilometer
+  Centimeter
+  Gram
+  Kilogram
+  Second
+  Minute
+  Hour
+  Celsius
+  Fahrenheit
+  Byte
+  Kilobyte
+  Megabyte
+  Gigabyte
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Notation {
+  Standard
+  CompactShort
+  CompactLong
+}
+
+#derive(Eq, @debug.Debug)
+pub struct NumberFormat {
+  locale : @spec.Locale
+  style : NumberStyle
+  notation : Notation
+  min_fraction : Int32
+  max_fraction : Int32
+  use_grouping : Bool
+  numbering_system : String
+  currency_sign : CurrencySign
+  currency_display : CurrencyDisplay
+}
+pub fn NumberFormat::format_decimal(Self, StringView) -> String
+pub fn NumberFormat::format_double(Self, Double) -> String
+pub fn NumberFormat::format_int(Self, Int64) -> String
+pub fn NumberFormat::new(@spec.Locale, style? : NumberStyle, notation? : Notation, min_fraction? : Int32, max_fraction? : Int32, use_grouping? : Bool, numbering_system? : String, currency_sign? : CurrencySign, currency_display? : CurrencyDisplay) -> Self
+pub impl @spec.Formatter for NumberFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum NumberStyle {
+  Decimal
+  Percent
+  Currency(String)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum NumericMode {
+  Always
+  Auto
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RelativeTimeFormat {
+  locale : @spec.Locale
+  numeric : NumericMode
+}
+pub fn RelativeTimeFormat::format_rel(Self, Int32, RelativeUnit) -> String
+pub fn RelativeTimeFormat::new(@spec.Locale, numeric? : NumericMode) -> Self
+pub impl @spec.Formatter for RelativeTimeFormat
+
+#derive(Compare, Eq, Hash, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum RelativeUnit {
+  Second
+  Minute
+  Hour
+  Day
+  Week
+  Month
+  Quarter
+  Year
+}
+
+#derive(Eq, @debug.Debug)
+pub struct UnitFormat {
+  locale : @spec.Locale
+  unit : MeasureUnit
+  style : ListStyle
+}
+pub fn UnitFormat::format_unit(Self, Double) -> String
+pub fn UnitFormat::new(@spec.Locale, MeasureUnit, style? : ListStyle) -> Self
+pub impl @spec.Formatter for UnitFormat
+
+// Type aliases
+
+// Traits

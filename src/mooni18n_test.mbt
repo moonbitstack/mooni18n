@@ -61,3 +61,78 @@ test "accept-language negotiation, icu plural formatting, po and ftl catalogs" {
     Some("Hello { $name }"),
   )
 }
+
+///|
+test "i18n_config moonknob merge, pseudo_localize preserving placeholders, and translate" {
+  let cfg = @mooni18n.resolve_i18n_config(
+    missing=Pseudo,
+    bidi_isolate=false,
+    max_depth=16,
+  )
+  assert_eq(cfg.missing, @mooni18n.MissingPolicy::Pseudo)
+  assert_eq(cfg.bidi_isolate, false)
+  assert_eq(cfg.max_depth, 16)
+  // Base wins override
+  let base_cfg = @mooni18n.resolve_i18n_config(
+    config=cfg,
+    missing=Raise,
+    wins=Base,
+  )
+  assert_eq(base_cfg.missing, @mooni18n.MissingPolicy::Pseudo)
+  // pseudo_localize preserves {placeholder} and {$var} verbatim while expanding length
+  let pl = @mooni18n.pseudo_localize("Hello {name} and {$count}")
+  assert_true(pl.has_prefix("["))
+  assert_true(pl.has_suffix("]"))
+  assert_true(pl.contains("{name}"))
+  assert_true(pl.contains("{$count}"))
+  assert_true(pl.contains("!"))
+  assert_true(!pl.contains("Hello"))
+  let bidi_pl = @mooni18n.pseudo_localize("Save {file}", mode=BiDi)
+  assert_true(bidi_pl.has_prefix("\u{202e}["))
+  assert_true(bidi_pl.contains("{file}"))
+  assert_true(bidi_pl.has_suffix("]\u{202c}"))
+  // translate enforces MissingPolicy variants
+  let en = @mooni18n.Locale::parse("en")
+  let cat = @mooni18n.MapCatalog::new()
+  cat.insert(en, "hi", "Hello {name}")
+  assert_eq(
+    @mooni18n.translate(
+      cat,
+      en,
+      "hi",
+      args=Map([("name", Str("Leo"))]),
+      config=@mooni18n.resolve_i18n_config(bidi_isolate=false),
+    ),
+    "Hello Leo",
+  )
+  assert_eq(
+    @mooni18n.translate(
+      cat,
+      en,
+      "missing.key",
+      config=@mooni18n.resolve_i18n_config(missing=ReturnKey),
+    ),
+    "missing.key",
+  )
+  let pseudo_out = @mooni18n.translate(
+    cat,
+    en,
+    "Save {item}",
+    config=@mooni18n.resolve_i18n_config(missing=Pseudo),
+  )
+  assert_true(pseudo_out.contains("{item}"))
+  assert_true(pseudo_out.has_prefix("["))
+  let raised = try {
+    let _ = @mooni18n.translate(
+      cat,
+      en,
+      "nope",
+      config=@mooni18n.resolve_i18n_config(missing=Raise),
+    )
+    false
+  } catch {
+    @mooni18n.Refused::MissingKey("nope") => true
+    _ => false
+  }
+  assert_eq(raised, true)
+}

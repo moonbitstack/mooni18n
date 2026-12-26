@@ -2,3 +2,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitstack/moonucd",
 }
+
+import {
+  "moonbitlang/core/json",
+} for "test"

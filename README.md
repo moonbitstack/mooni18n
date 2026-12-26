@@ -5,7 +5,7 @@
 # mooni18n
 
 **Wayfinding for text in MoonBit.**<br>
-BCP 47 locale negotiation, CLDR plural rules, and ICU, Fluent and gettext message catalogs.<br>
+BCP 47 locale negotiation, CLDR plural rules and formatters, ICU MF1 &amp; MF2, Project Fluent, gettext PO/MO catalogs, pseudo-localisation, and `#i18n.msg` compile-time checks.<br>
 Zero file I/O, zero network I/O, four targets: `wasm`, `wasm-gc`, `js` and `native`.
 
 </div>
@@ -25,7 +25,7 @@ Zero file I/O, zero network I/O, four targets: `wasm`, `wasm-gc`, `js` and `nati
 moon add moonbitstack/mooni18n
 ```
 
-`mooni18n` depends only on `moonucd`.
+Core packages depend only on `moonucd` and `moonknob`; `moonbitstack/mooni18n/codegen` additionally imports pure 4-target `moonast` packages (`attr`, `quote`, `gen`, `derive`).
 
 ## Quick start
 
@@ -40,6 +40,7 @@ test "readme quick start" {
   )
   assert_eq(picked.to_tag(), "zh-Hans")
   assert_eq(@mooni18n.cardinal(en, 3).as_str(), "other")
+  assert_eq(@mooni18n.cardinal_decimal(en, "1.0").as_str(), "other")
   let message = @mooni18n.format_icu(
     en,
     "Hi {name}, {count, plural, one{# item} other{# items}}.",
@@ -47,6 +48,12 @@ test "readme quick start" {
     count=2,
   )
   assert_eq(message, "Hi Leo, 2 items.")
+  let mf2 = @mooni18n.format_mf2(
+    @mooni18n.Locale::parse("en-US"),
+    ".input {$n :number}\n{{Total: {#b}{$n}{/b}}}",
+    Map([("n", @mooni18n.MsgValue::Int(1234L))]),
+  )
+  assert_eq(mf2, "Total: 1,234")
   let catalog = @mooni18n.parse_po(zh, "msgid \"hello\"\nmsgstr \"你好\"\n")
   assert_eq(@mooni18n.Catalog::lookup(catalog, zh, "hello"), Some("你好"))
 }
@@ -54,46 +61,48 @@ test "readme quick start" {
 
 ## What it does
 
-- **Locale tags.** `Locale::parse` reads BCP 47 tags with hyphen or underscore separators and canonicalises case, script, region and variants. `Locale::to_tag` writes the canonical form back.
-- **Accept-Language.** `negotiate_locale` weighs preferences by `q`, honours header order on ties, drops `q=0`, resolves `*`, and matches exact tag, then language and script, then language before returning the fallback.
-- **Plural rules.** `cardinal` and `ordinal` classify integer counts into the six CLDR categories `zero`, `one`, `two`, `few`, `many`, `other` for the languages the rule table covers.
-- **ICU-style messages.** `format_icu` replaces named arguments in `{name}`, `{ $name }`, `{ $"name" }` and `{$name}` spellings and resolves plural blocks with `#` as the count.
-- **Message catalogs.** `parse_po` reads GNU gettext `.po` entries, `parse_ftl` reads Project Fluent `.ftl` lines, and both return a `MapCatalog`. The `Catalog` trait keeps the contract open for other backends.
-- **Own catalogs and formatters.** `MapCatalog::insert` and `MapCatalog::insert_plural` populate entries directly; `FormatterRegistry` registers named `(String) -> String` formatting functions.
+- **Locale tags & CLDR hierarchy.** `Locale::parse` reads BCP 47 tags including `-u-` (`calendar`, `numbering_system`, `hour_cycle`, `collation`), `-t-`, and `-x-` extensions; `canonicalize`, `maximize`, `minimize`, and `fallback_chain` apply CLDR aliases, `LikelySubtags`, and non-truncating `ParentLocales` (`zh-Hant-HK -> zh-Hant -> und`, never falling back to Simplified `zh`).
+- **Accept-Language & RFC 4647.** `negotiate_locale` and `negotiate_with` support `Lookup`, `BasicFiltering`, and `ExtendedFiltering` with `q`-weight ordering and wildcard matching.
+- **7-operand plural rules & ranges.** `PluralOperands`, `cardinal_operands`, `ordinal_operands`, and `plural_range` evaluate CLDR v46 cardinal, ordinal, decimal (`"1"` vs `"1.0"`), compact exponent (`"1e6"`), and range rules.
+- **CLDR formatters.** `NumberFormat` (Western & Indian grouping, numbering systems, percent, compact `1.2万`/`1.2M`, ISO 4217 currency & accounting), `ListFormat`, `DisplayNames`, `RelativeTimeFormat`, and `UnitFormat` implement the open `Formatter` trait.
+- **Four message engines.** Pre-compiled `CompiledMessage` for ICU MF1 & Unicode LDML 45+ ICU MessageFormat 2.0 (`.input`, `.local`, multi-selector `.match`, `{#markup}` -> `Array[MsgPart]`), Project Fluent `.ftl` (parameterised terms `-brand(case: ...)`, `.attribute`, UAX #9 `FSI`…`PDI` isolation), GNU `.po` (`Plural-Forms` C-expression AST, `pgettext`/`npgettext`/`dgettext`), and zero-copy binary `.mo` (`MoCatalog::from_bytes`, LE/BE, O(log N) search).
+- **Layering, pseudo-localisation & `#i18n.msg`.** `CatalogChain` & `Bundle` layer overrides and domains; `@moonknob`-merged `I18nConfig` and `pseudo_localize` audit missing strings without breaking `{placeholders}`; `mooni18n/codegen` validates cross-locale keys, placeholders, and plural branches at compile time.
 
 ## Packages
 
 | Package | Route | Responsibility |
 | :--: | :--: | :--- |
-| `moonbitstack/mooni18n` | root | Facade that re-exports the public surface. |
-| `moonbitstack/mooni18n/spec` | spec | `Locale`, `PluralCategory`, `Catalog`, `MapCatalog`, `FormatterRegistry`, `negotiate_locale`. |
-| `moonbitstack/mooni18n/plural` | plural | `cardinal` and `ordinal` CLDR rules. |
-| `moonbitstack/mooni18n/msg` | msg | `format_icu`, `parse_po`, `parse_ftl`. |
-| `moonbitstack/mooni18n/laws` | prove | Formally checked bounds for modulo, quality weights, fallback indexes and catalog size. |
+| `moonbitstack/mooni18n` | root | Facade re-exporting public types/functions plus `I18nConfig`, `pseudo_localize`, and `translate`. |
+| `moonbitstack/mooni18n/spec` | spec | `Locale`, `PluralCategory`, `MsgValue`, `MsgPart`, `Catalog`, `Formatter`, `Formattable`, `MapCatalog`, `CatalogChain`, `Bundle`, `negotiate_locale`, `negotiate_with`. |
+| `moonbitstack/mooni18n/plural` | plural | `PluralOperands`, `cardinal`, `cardinal_operands`, `ordinal`, `ordinal_operands`, `plural_range`. |
+| `moonbitstack/mooni18n/fmt` | fmt | `NumberFormat`, `ListFormat`, `DisplayNames`, `RelativeTimeFormat`, `UnitFormat`. |
+| `moonbitstack/mooni18n/msg` | msg | `CompiledMessage`, ICU MF1, LDML 45+ MF2, Fluent `.ftl`, gettext `.po` & zero-copy `.mo`. |
+| `moonbitstack/mooni18n/codegen` | codegen | Compile-time `#i18n.msg` alignment checker and typed `.g.mbt` generator. |
+| `moonbitstack/mooni18n/laws` | prove | Eight Z3-proved bounds and termination invariants checked by `moon prove`. |
 
 ## At a glance
 
 | API | Signature | Purpose |
-| :--: | :--- | :--- |
-| `Locale::parse` | `(String) -> Locale raise Refused` | Parse and canonicalise a BCP 47 tag. |
-| `negotiate_locale` | `(String, ArrayView[Locale], Locale) -> Locale` | Pick the best supported locale for an `Accept-Language` header. |
-| `cardinal` | `(Locale, Int32) -> PluralCategory` | CLDR cardinal category for an integer count. |
-| `ordinal` | `(Locale, Int32) -> PluralCategory` | CLDR ordinal category for an integer count. |
-| `format_icu` | `(Locale, String, Map[String, String], count? : Int32) -> String` | Format an ICU-style pattern with named arguments and a plural block. |
-| `parse_po` | `(Locale, String) -> MapCatalog` | Parse GNU gettext `.po` text for a locale. |
-| `parse_ftl` | `(Locale, String) -> MapCatalog` | Parse Project Fluent `.ftl` text for a locale. |
+| :--: | :--: | :--- |
+| `Locale::parse` | `(String) -> Locale raise Refused` | Parse and canonicalise a BCP 47 tag with extensions. |
+| `negotiate_with` | `(String, ArrayView[Locale], Locale, strategy? : NegotiateStrategy) -> Array[Locale]` | RFC 4647 Lookup, BasicFiltering, or ExtendedFiltering negotiation. |
+| `cardinal_decimal` | `(Locale, StringView) -> PluralCategory raise Refused` | CLDR 7-operand plural category preserving trailing zeros and exponents. |
+| `format_mf2_parts` | `(Locale, StringView, Map[String, MsgValue], registry? : FormatterRegistry) -> Array[MsgPart] raise Refused` | Evaluate LDML 45+ MF2 into structured UI parts. |
+| `MoCatalog::from_bytes` | `(BytesView) -> MoCatalog raise Refused` | Zero-copy LE/BE GNU gettext `.mo` catalog with bounds validation. |
+| `NumberFormat::new` | `(Locale, ...) -> NumberFormat` | Locale-aware decimal, percent, compact, and ISO 4217 currency formatter. |
+| `pseudo_localize` | `(StringView, mode? : PseudoMode) -> String` | Accented or BiDi pseudo-localisation preserving `{placeholder}` tokens. |
 
 ## Documentation
 
 - [Home](https://moonbitstack.github.io/mooni18n/) — overview and the live departure board.
 - [Guide](https://moonbitstack.github.io/mooni18n/guide.html) — seven stops from a tag to a formatted catalog entry, with real output.
-- [API reference](https://moonbitstack.github.io/mooni18n/api.html) — every public item in the five packages.
+- [API reference](https://moonbitstack.github.io/mooni18n/api.html) — every public item across all seven packages.
 - [Workbench](https://moonbitstack.github.io/mooni18n/workbench.html) — the compiled library running in the browser.
 - [mooncakes](https://mooncakes.io/docs/moonbitstack/mooni18n) — the published package.
 
 ## Conformance
 
-CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants.
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants (8/8 Z3 theorems).
 
 ## License
 

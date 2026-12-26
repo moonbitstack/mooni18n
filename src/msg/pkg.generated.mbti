@@ -6,17 +6,88 @@ import {
 }
 
 // Values
+pub fn bidi_isolate_str(StringView) -> String
+
+pub fn default_registry() -> @spec.FormatterRegistry
+
+pub fn dgettext(@spec.Bundle, String, @spec.Locale, String) -> String
+
+pub fn encode_mo(Array[(String, String)], little_endian? : Bool) -> Bytes
+
 pub fn format_ftl(@spec.Locale, &@spec.Catalog, String, Map[String, String], count? : Int32) -> String
+
+pub fn format_ftl_attr(@spec.Locale, &@spec.Catalog, String, String, Map[String, @spec.MsgValue], bidi_isolate? : Bool, max_depth? : Int32, registry? : @spec.FormatterRegistry) -> String?
+
+pub fn format_ftl_values(@spec.Locale, &@spec.Catalog, String, Map[String, @spec.MsgValue], bidi_isolate? : Bool, max_depth? : Int32, registry? : @spec.FormatterRegistry) -> String
 
 pub fn format_icu(@spec.Locale, String, Map[String, String], count? : Int32) -> String
 
+pub fn format_icu_parts(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry) -> Array[@spec.MsgPart] raise @spec.Refused
+
+pub fn format_icu_values(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool) -> String raise @spec.Refused
+
+pub fn format_mf2(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool) -> String raise @spec.Refused
+
+pub fn format_mf2_parts(@spec.Locale, StringView, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry) -> Array[@spec.MsgPart] raise @spec.Refused
+
+pub fn locale_is_rtl(@spec.Locale) -> Bool
+
+pub fn npgettext(&@spec.Catalog, @spec.Locale, String, String, String, Int32) -> String
+
 pub fn parse_ftl(@spec.Locale, String) -> @spec.MapCatalog
 
+pub fn parse_mf2(StringView) -> Mf2Message raise @spec.Refused
+
+pub fn parse_plural_forms_header(StringView) -> (Int32, PoPluralExpr) raise @spec.Refused
+
 pub fn parse_po(@spec.Locale, String) -> @spec.MapCatalog
+
+pub fn pgettext(&@spec.Catalog, @spec.Locale, String, String) -> String
 
 // Errors
 
 // Types and methods
+type CompiledMessage
+pub fn CompiledMessage::compile_icu(StringView) -> Self raise @spec.Refused
+pub fn CompiledMessage::compile_mf2(StringView) -> Self raise @spec.Refused
+pub fn CompiledMessage::format(Self, @spec.Locale, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool, max_depth? : Int32) -> String
+pub fn CompiledMessage::format_parts(Self, @spec.Locale, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, max_depth? : Int32) -> Array[@spec.MsgPart]
+pub fn CompiledMessage::placeholders(Self) -> Array[String]
+
+type Mf2Message
+pub fn Mf2Message::format(Self, @spec.Locale, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry, bidi_isolate? : Bool) -> String
+pub fn Mf2Message::format_parts(Self, @spec.Locale, Map[String, @spec.MsgValue], registry? : @spec.FormatterRegistry) -> Array[@spec.MsgPart]
+pub fn Mf2Message::placeholders(Self) -> Array[String]
+
+type MoCatalog
+pub fn MoCatalog::from_bytes(BytesView) -> Self raise @spec.Refused
+pub fn MoCatalog::gettext(Self, String) -> String?
+pub fn MoCatalog::is_little_endian(Self) -> Bool
+pub fn MoCatalog::len(Self) -> Int32
+pub fn MoCatalog::lookup_raw(Self, BytesView) -> BytesView?
+pub fn MoCatalog::ngettext(Self, String, String, Int64) -> String?
+pub fn MoCatalog::nplurals(Self) -> Int32
+pub fn MoCatalog::pgettext(Self, String, String) -> String?
+pub impl @spec.Catalog for MoCatalog
+
+pub struct PoCatalog {
+  locale : @spec.Locale
+  entries : Map[String, String]
+  plurals : Map[String, Array[String]]
+  nplurals : Int32
+  plural_expr : PoPluralExpr?
+}
+pub fn PoCatalog::gettext(Self, String) -> String
+pub fn PoCatalog::ngettext(Self, String, String, Int64) -> String
+pub fn PoCatalog::npgettext(Self, String, String, String, Int64) -> String
+pub fn PoCatalog::parse(@spec.Locale, StringView, include_fuzzy? : Bool) -> Self
+pub fn PoCatalog::pgettext(Self, String, String) -> String
+pub fn PoCatalog::plural_index(Self, Int64) -> Int32
+pub impl @spec.Catalog for PoCatalog
+
+type PoPluralExpr
+pub fn PoPluralExpr::eval(Self, Int64) -> Int32
+pub fn PoPluralExpr::parse(StringView) -> Self raise @spec.Refused
 
 // Type aliases
 
