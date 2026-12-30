@@ -1,6 +1,6 @@
 name = "moonbitstack/mooni18n"
 
-version = "0.4.0"
+version = "0.4.1"
 
 readme = "README.md"
 
@@ -54,9 +54,9 @@ keywords = [
 description = "Zero-I/O internationalisation and localisation for MoonBit: BCP 47 negotiation, CLDR plurals and formatters, ICU MF1/MF2, Fluent, gettext PO/MO, pseudo-localisation, and compile-time #i18n.msg checks."
 
 import {
-  "moonbitstack/moonucd@0.4.0",
-  "moonbitstack/moonknob@0.5.0",
-  "moonbitstack/moonast@0.6.0",
+  "moonbitstack/moonucd@0.4.1",
+  "moonbitstack/moonknob@0.5.1",
+  "moonbitstack/moonast@0.6.1",
 }
 
 source = "src"
